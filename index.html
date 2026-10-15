@@ -239,18 +239,22 @@
     .head{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"title day" "sub day" "trip day";column-gap:28px;align-items:start;margin-bottom:28px;padding:20px 22px}
     .head h1{grid-area:title;align-self:end;margin:0 0 4px}.head .sub{grid-area:sub;margin:4px 0 0}
     .head h1,.head .sub{transition:opacity .16s}
-    .trip{grid-area:trip;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
-    .trip-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 16px;border-radius:var(--pf-radius-pill);background:var(--pf-bg);border:2px solid var(--pf-hair);font-weight:800;font-size:.95rem;cursor:pointer}
-    #transportField{padding:4px 6px}
-    .trip-chip input,.trip-chip select{width:auto;min-height:40px;padding:4px 10px;border:0;border-radius:var(--pf-radius-pill);background:var(--pf-card);font-weight:800;font-size:1.05rem;cursor:pointer}
+    .trip{grid-area:trip;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+    .trip-chip{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 6px 0 14px;border-radius:var(--pf-radius-pill);background:var(--pf-bg);color:var(--pf-ink);font-weight:800;font-size:.9rem;cursor:pointer}
+    #transportField{padding:0 4px}
+    .trip-chip input,.trip-chip select{width:auto;min-height:40px;padding:2px 8px;border:0;border-radius:var(--pf-radius-pill);background:none;font-weight:800;font-size:1rem;cursor:pointer}
+    .trip-chip select{field-sizing:content}
+    .trip-chip input[type=time]::-webkit-calendar-picker-indicator{display:none}
     .trip .hint{margin:0;flex-basis:100%}
     .trip .hint:empty{display:none}
-    #holidayChip{padding:4px 6px;gap:4px;max-width:100%}
-    .holiday-btn{flex:none;white-space:nowrap;min-height:40px;padding:4px 14px;border:0;border-radius:var(--pf-radius-pill);background:var(--pf-card);color:var(--pf-ink);font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer}
-    .holiday-btn[aria-pressed="true"]{background:var(--pf-accent);color:#fff}
-    #holidayUntilField{display:inline-flex;align-items:center;gap:6px;padding-left:6px;min-width:0}
-    #holidayUntil{min-width:0}
-    #holidayUntilField[hidden]{display:none}
+    /* Ferien: aus dezent grau, an farbig. „bis …“ ist ein unsichtbares Datumsfeld über dem Text. */
+    #holidayChip{padding:0;gap:0;color:var(--pf-muted)}
+    #holidayChip.is-on{background:var(--pf-accent);color:#fff}
+    .holiday-btn{white-space:nowrap;min-height:44px;padding:0 14px;border:0;border-radius:var(--pf-radius-pill);background:none;color:inherit;font:inherit;cursor:pointer}
+    .holiday-until{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 14px 0 10px;border-left:2px solid rgba(255,255,255,.45);white-space:nowrap;font-size:.9rem;cursor:pointer}
+    .holiday-until[hidden]{display:none}
+    .holiday-until input{position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;border:0;opacity:0;cursor:pointer}
+    .holiday-until:focus-within{outline:3px solid var(--pf-ink);outline-offset:3px;border-radius:var(--pf-radius-pill)}
     .plan+.plan{margin-top:16px}
     .head.fading h1,.head.fading .sub{opacity:0}
     .day-card{grid-area:day;width:100%;padding:12px 12px 8px;border-radius:var(--pf-radius-sm);background:var(--pf-bg);transition:box-shadow .2s}
@@ -267,6 +271,8 @@
     .day-wd{font-size:clamp(1.6rem,5vw,2rem);font-weight:800;line-height:1.15}
     .day-dm{font-weight:700;color:var(--pf-muted)}
     .day-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px;padding-top:10px;border-top:2px dashed var(--pf-hair)}
+    .day-strip.slide-next{animation:strip-in-next .28s ease-out}.day-strip.slide-prev{animation:strip-in-prev .28s ease-out}
+    @keyframes strip-in-next{from{transform:translateX(40px);opacity:0}}@keyframes strip-in-prev{from{transform:translateX(-40px);opacity:0}}
     .day-btn{display:grid;justify-items:center;gap:1px;min-height:66px;padding:6px 0 4px;border:0;border-radius:var(--pf-radius-sm);background:none;color:var(--pf-ink);font:inherit;cursor:pointer;transition:background .15s}
     .day-btn .wd{font-size:.72rem;font-weight:800;color:var(--pf-muted)}
     .day-btn .num{font-size:1.2rem;font-weight:800;line-height:1.2}
@@ -359,7 +365,7 @@
     @media(max-width:960px){.head{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "day" "sub" "trip"}.day-card{margin:6px 0 8px}}
     @media(max-width:660px){main{padding:18px 12px 30px}.cards{grid-template-columns:1fr}.card{padding:16px}.field{min-width:140px}
       .head{padding:16px}}
-    @media(prefers-reduced-motion:reduce){.dot::after,.head h1,.head .sub,.day-btn{transition:none}.leave-emoji{animation:none}.fill,.task{transition:none}.task:hover,.task:active{transform:none}}
+    @media(prefers-reduced-motion:reduce){.day-strip{animation:none!important}.dot::after,.head h1,.head .sub,.day-btn{transition:none}.leave-emoji{animation:none}.fill,.task{transition:none}.task:hover,.task:active{transform:none}}
     @page{size:A4 portrait;margin:10mm}
     @media print{
       body.pf-app{background:var(--pf-card);font-size:10pt;padding-bottom:0}
@@ -392,9 +398,9 @@
       <div class="day-strip" id="dayStrip"></div>
     </section>
     <div class="trip" id="trip">
-      <label class="trip-chip" for="departure"><span id="timeLabel">🚪 Wir gehen los um</span><input type="time" id="departure" value="07:45"></label>
-      <span class="trip-chip" id="transportField"><select id="transport" aria-label="Heute geht's"><option value="🚶 zu Fuß">🚶 zu Fuß</option><option value="🚲 mit dem Fahrrad">🚲 mit dem Fahrrad</option><option value="🛴 mit dem Roller">🛴 mit dem Roller</option><option value="🚗 mit dem Auto">🚗 mit dem Auto</option><option value="🚌 mit Bus oder Bahn">🚌 mit Bus oder Bahn</option></select></span>
-      <span class="trip-chip" id="holidayChip"><button class="holiday-btn hold" type="button" id="holidayBtn" aria-pressed="false">🏖️ Ferien</button><label id="holidayUntilField" hidden>bis <input type="date" id="holidayUntil" aria-label="Ferien bis (leer = bis zum Ausschalten)"></label></span>
+      <label class="trip-chip" for="departure"><span id="timeLabel">🚪 Los um</span><input type="time" id="departure" value="07:45"></label>
+      <span class="trip-chip" id="transportField"><select id="transport" aria-label="Heute geht's"><option value="🚶 zu Fuß">🚶 zu Fuß</option><option value="🚲 mit dem Fahrrad">🚲 Fahrrad</option><option value="🛴 mit dem Roller">🛴 Roller</option><option value="🚗 mit dem Auto">🚗 Auto</option><option value="🚌 mit Bus oder Bahn">🚌 Bus/Bahn</option></select></span>
+      <span class="trip-chip" id="holidayChip"><button class="holiday-btn hold" type="button" id="holidayBtn" aria-pressed="false">🏖️ Ferien</button><label class="holiday-until" id="holidayUntilField" hidden><span id="holidayUntilText">bis …</span><input type="date" id="holidayUntil" aria-label="Ferien bis (leer = bis zum Ausschalten)"></label></span>
       <p class="hint" id="holidayInfo" aria-live="polite"></p>
       <p class="hint" id="awake" hidden></p>
     </div>
@@ -657,15 +663,18 @@ const dayMarks=day=>[...new Set([...(isHoliday(day)?['🏖️']:[]),...state.rul
 const stripDays=[...Array(STRIP_DAYS)].map((_,k)=>{
   const b=document.createElement('button');b.type='button';b.className='day-btn';
   b.innerHTML='<span class="wd"></span><span class="num"></span><span class="marks" aria-hidden="true"></span>';
-  b.addEventListener('click',()=>showDay(k));$('dayStrip').append(b);return b;});
+  b.addEventListener('click',()=>showDay(stripStart+k));$('dayStrip').append(b);return b;});
+// Der Streifen blättert wochenweise mit: Ist der gewählte Tag nicht mehr drin, zeigt er die nächsten oder vorigen 7 Tage.
+let stripStart=0;
 function renderDays(){
-  const day=preview||dayFromToday(0),n=dayOffset(day);
+  const day=preview||dayFromToday(0),n=dayOffset(day),start=Math.floor(n/STRIP_DAYS)*STRIP_DAYS;
+  if(start!==stripStart){const el=$('dayStrip');el.classList.remove('slide-next','slide-prev');void el.offsetWidth;el.classList.add(start>stripStart?'slide-next':'slide-prev');stripStart=start;}
   $('dayRel').textContent=relDay(n)+(isHoliday(day)?' · 🏖️ Ferien':'');
   $('dayWd').textContent=new Intl.DateTimeFormat('de-DE',{weekday:'long'}).format(day);
   $('dayDm').textContent=new Intl.DateTimeFormat('de-DE',{day:'numeric',month:'long',year:'numeric'}).format(day);
   $('dayPrev').disabled=n<=0;
   $('dayCard').classList.toggle('is-plan',n!==0);
-  stripDays.forEach((b,k)=>{const d=dayFromToday(k),wd=d.getDay();
+  stripDays.forEach((b,i)=>{const k=start+i,d=dayFromToday(k),wd=d.getDay();
     b.querySelector('.wd').textContent=new Intl.DateTimeFormat('de-DE',{weekday:'short'}).format(d).replace('.','');
     b.classList.toggle('is-today',k===0);
     b.querySelector('.num').textContent=d.getDate();
@@ -683,7 +692,7 @@ for(let i=0;i<2;i++){$('name'+i).value=state.names[i];$('name'+i).addEventListen
 const timeKey=()=>isSchoolDay()?'departure':'weekendTime';
 function renderDayMode(){
   const school=isSchoolDay();
-  $('timeLabel').textContent=school?'🚪 Wir gehen los um':'🔔 Erinnern um';
+  $('timeLabel').textContent=school?'🚪 Los um':'🔔 Erinnern um';
   $('transportField').hidden=!school;
   if(document.activeElement!==$('departure'))$('departure').value=state[timeKey()];
 }
@@ -691,22 +700,31 @@ $('departure').addEventListener('change',e=>{if(/^\d{2}:\d{2}$/.test(e.target.va
 // Ferien nur per langem Drücken umschalten, damit Kinder nicht aus Versehen den Wecker abschalten.
 function renderHoliday(){
   const on=!!state.holiday;
+  $('holidayChip').classList.toggle('is-on',on);
   $('holidayBtn').setAttribute('aria-pressed',String(on));
   $('holidayBtn').setAttribute('aria-label',on?'Ferien ausschalten (lange drücken)':'Ferien einschalten (lange drücken)');
   $('holidayUntilField').hidden=!on;
   if(on&&document.activeElement!==$('holidayUntil')){$('holidayUntil').min=localDate();$('holidayUntil').value=state.holiday.until;}
+  $('holidayUntilText').textContent=on&&state.holiday.until?'bis '+new Intl.DateTimeFormat('de-DE',{day:'numeric',month:'numeric'}).format(parseDay(state.holiday.until)):'bis …';
 }
+// Hinweise am Ferien-Knopf verschwinden nach ein paar Sekunden wieder, damit der Kopf ruhig bleibt.
+let holidayInfoTimer=null;
+function holidayInfo(text){$('holidayInfo').textContent=text;clearTimeout(holidayInfoTimer);holidayInfoTimer=setTimeout(()=>{$('holidayInfo').textContent='';},6000);}
+// Am Computer öffnet ein Klick auf das Datumsfeld sonst nicht den Kalender.
+$('holidayUntil').addEventListener('click',e=>{try{e.target.showPicker();}catch(err){/* älterer Browser oder schon offen */}});
 onHold($('holidayBtn'),'Zum Umschalten lange drücken.','Ferien ein- oder ausschalten?',()=>{
   state.holiday=state.holiday?null:{from:localDate(),until:''};
   // Ist die Zeit für heute schon vorbei, nicht sofort nachträglich klingeln oder erinnern.
   if(Date.now()>=timeToday(state[timeKey()]).getTime())state.alarmFor=localDate()+' '+state[timeKey()];
   save();render();
-  $('holidayInfo').textContent=state.holiday?'🏖️ Schöne Ferien! Kein Wecker, keine Tasche, kein Sportbeutel. Mit einem Enddatum gehen die Ferien danach von selbst aus.':'🎒 Ferien sind aus. Unter der Woche gilt wieder der Schulmorgen.';
+  holidayInfo(state.holiday?'🏖️ Schöne Ferien! Über „bis …“ lässt sich ein Enddatum wählen.':'🎒 Ferien sind aus.');
 },'holidayInfo',HOLD_ADD_MS);
+// Auch den Hinweis „lange drücken“ von onHold wieder ausblenden.
+['pointerup','pointercancel'].forEach(type=>$('holidayBtn').addEventListener(type,()=>{const t=$('holidayInfo').textContent;if(t)holidayInfo(t);}));
 $('holidayUntil').addEventListener('change',e=>{if(!state.holiday)return;const v=e.target.value;
-  if(v&&(!DATE_RE.test(v)||v<localDate())){e.target.value=state.holiday.until;$('holidayInfo').textContent='⚠️ Bitte ein Datum ab heute wählen.';return;}
+  if(v&&(!DATE_RE.test(v)||v<localDate())){e.target.value=state.holiday.until;holidayInfo('⚠️ Bitte ein Datum ab heute wählen.');return;}
   state.holiday.until=v;save();render();
-  $('holidayInfo').textContent=v?'🏖️ Ferien bis '+shortDate(parseDay(v))+'. Danach gilt wieder der Schulmorgen.':'🏖️ Ferien ohne Enddatum. Zum Ausschalten lange drücken.';});
+  holidayInfo(v?'🏖️ Ferien bis '+shortDate(parseDay(v))+', danach gehen sie von selbst aus.':'🏖️ Ferien ohne Enddatum. Zum Ausschalten lange drücken.');});
 $('transport').value=state.transport;$('transport').addEventListener('change',e=>{state.transport=e.target.value;save();});
 $('reset').addEventListener('click',()=>{if(confirm('Alle Häkchen für heute löschen? Die Namen und der Plan bleiben erhalten.')){clearChecks();save();render();}});
 $('print').addEventListener('click',()=>window.print());

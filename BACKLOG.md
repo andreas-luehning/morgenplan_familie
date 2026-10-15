@@ -100,10 +100,11 @@
 
 **Ziel:** In den Ferien ist jeder Tag wie ein Wochenende, ohne dass man Regeln ändern muss.
 
-- Knopf „🏖️ Ferien“ im Kopf neben Abfahrt und Weg. Ein- und Ausschalten per langem Drücken (0,6 s), damit Kinder nicht aus Versehen den Wecker abschalten. Eingeschaltet ist der Knopf farbig.
-- Daneben „bis“ mit Datum. Mit Enddatum gehen die Ferien danach von selbst aus, ohne Enddatum bleiben sie an, bis man sie ausschaltet.
+- Knopf „🏖️ Ferien“ im Kopf neben Abfahrt und Weg. Ein- und Ausschalten per langem Drücken (0,6 s), damit Kinder nicht aus Versehen den Wecker abschalten. Aus ist er dezent grau, an eine farbige Pille.
+- Eingeschaltet steht daneben „bis …“. Antippen öffnet den Kalender. Mit Enddatum („bis 20.10.“) gehen die Ferien danach von selbst aus, ohne Enddatum bleiben sie an, bis man sie ausschaltet. Hinweise am Knopf verschwinden nach 6 Sekunden.
 - Ferientage sind wie Wochenende: kein Wecker und kein Dauer-Display, stattdessen die Erinnerung. „🎒 Tasche“ und „👟 Schuhe & Jacke“ entfallen.
 - Regelmäßige Punkte am Morgen (z. B. ⚽ Sportbeutel, 🧸 Spielzeug) entfallen, auch bei „nächstes Mal“. Einmalige Punkte und die Liste „📋 Heute noch“ bleiben.
+- Kopf auf dem Handy entschlackt: Abfahrt, Weg und Ferien sind schlanke Pillen ohne Rahmen, „🚪 Los um“ statt „Wir gehen los um“, kurze Weg-Namen in der Auswahl (gespeichert und im Wecker-Text bleibt „mit dem Fahrrad“ usw.).
 - Im Wochenstreifen sind Ferientage farbig wie Sa/So und haben ein 🏖️, die Tageskarte zeigt „· 🏖️ Ferien“.
 - Wird um- oder ausgeschaltet, nachdem die Zeit für heute schon vorbei ist, kommt heute kein nachträglicher Wecker und keine Erinnerung mehr.
 
@@ -154,6 +155,7 @@ Neueste Version oben. Die Version steht in `sw.js` und unten in der App.
 
 | Version | Branch | Änderung |
 |---|---|---|
+| v20 | `feature/8-ferien` | Kopf auf dem Handy dezenter: schlanke Pillen für Abfahrt, Weg und Ferien, kürzere Beschriftungen, Ferien-Ende als „bis 20.10.“ zum Antippen. Fehler behoben: Der Wochenstreifen blättert jetzt wochenweise mit, wenn man mit › über die 7 Tage hinaus geht. |
 | v19 | `feature/8-ferien` | Backlog 12: Knopf „🏖️ Ferien“ im Kopf (lange drücken), optional mit Enddatum. Ferientage sind wie Wochenende, regelmäßige Morgen-Punkte wie der Sportbeutel entfallen, „Heute noch“ bleibt. |
 | v18 | `feature/7-kopf-tage` | Tablet hochkant (z. B. Galaxy Tab S6 Lite, 800 px): Kopf schon unter 960 px Breite untereinander, vorher war die Titelspalte neben der Tageskarte zu schmal. |
 | v17 | `feature/7-kopf-tage` | Eigener Einstellungs-Kasten oben entfällt: Abfahrt und Weg als Chips im Kopf, Namen zugeklappt unten in „👧 Namen der Kinder“. |
