@@ -121,6 +121,9 @@
 .pf-btn--primary:active{box-shadow:0 2px 0 var(--pf-btn1-edge);}
 .pf-btn--secondary{color:var(--pf-btn2-ink);background:var(--pf-btn2);box-shadow:0 5px 0 var(--pf-btn2-edge);}
 .pf-btn--secondary:active{box-shadow:0 2px 0 var(--pf-btn2-edge);}
+/* Umriss: zweitrangiger Knopf, der sich auch auf farbigen Flächen abhebt (weiß mit Rand in der Sekundärfarbe). */
+.pf-btn--outline{color:var(--pf-ink);background:var(--pf-card);box-shadow:inset 0 0 0 2px var(--pf-btn2),0 5px 0 var(--pf-btn2-edge);}
+.pf-btn--outline:active{box-shadow:inset 0 0 0 2px var(--pf-btn2),0 2px 0 var(--pf-btn2-edge);}
 .pf-btn--danger{color:#c0392b;background:#fff;border:2px solid #e6b3aa;box-shadow:none;}
 .pf-btn--danger:active{background:#fdece9;transform:translateY(1px);}
 
@@ -304,7 +307,7 @@
     .preview-bar .pf-btn{min-height:44px;font-size:.9rem}
     .rules{list-style:none;padding:0;margin:8px 0 16px;display:grid;gap:8px}
     .rules li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 12px;border:2px solid var(--pf-hair);border-radius:var(--pf-radius-sm);background:var(--pf-bg)}
-    .rules .what{flex:1;min-width:0;font-weight:800;overflow-wrap:anywhere}
+    .rules .what{flex:1 1 12em;min-width:0;font-weight:800;overflow-wrap:anywhere}
     .rules .when{font-size:.85rem;color:var(--pf-muted)}
     .rules .pf-btn{min-height:40px;font-size:.85rem;padding:6px 12px}
     .rule-form{display:flex;flex-wrap:wrap;align-items:end;gap:12px}
@@ -313,6 +316,7 @@
     .hold{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
     .hold::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.2);transform:scaleX(0);transform-origin:left;pointer-events:none}
     .hold.holding::after{transform:scaleX(1);transition:transform var(--hold,1.5s) linear}
+    .pf-btn--outline.hold::after{background:var(--pf-btn2);opacity:.45}
     .templates{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
     .chip{font:inherit;font-size:.9rem;font-weight:700;border:2px solid var(--pf-hair);background:var(--pf-card);color:var(--pf-ink);border-radius:var(--pf-radius-pill);padding:6px 12px;min-height:40px;cursor:pointer}
     .chip:active{transform:translateY(2px)}
@@ -406,7 +410,7 @@
     </div>
     <p class="sub" id="sub">Wir werden Schritt für Schritt fertig. Jedes Kind hat seine eigene Liste. <strong>Wir machen kein Wettrennen.</strong> Bei Bedarf helfen die Erwachsenen.</p>
   </header>
-  <div class="preview-bar" id="previewBar" role="status" hidden><span id="previewText"></span><button class="pf-btn pf-btn--secondary" type="button" id="previewEnd">↩ Zurück zu heute</button></div>
+  <div class="preview-bar" id="previewBar" role="status" hidden><span id="previewText"></span><button class="pf-btn pf-btn--outline" type="button" id="previewEnd">↩ Zurück zu heute</button></div>
   <div class="cards" id="cards">
     <section class="card a pf-board" aria-label="Checkliste Kind 1">
       <div class="kid-title"><h2 id="heading0">🐇 Kind 1</h2><span class="count" id="count0" aria-live="polite"></span></div>
@@ -419,7 +423,7 @@
       <div class="tasks" id="tasks1"></div><div class="ready" id="ready1" role="status">Schritt für Schritt – du schaffst das!</div>
     </section>
   </div>
-  <div class="quick"><p class="hint" id="quickInfo" aria-live="polite"></p><button class="pf-btn pf-btn--secondary hold" type="button" id="quickOpen" aria-label="Punkt für einen Tag hinzufügen (lange drücken)">➕ Zusätzlicher Punkt</button></div>
+  <div class="quick"><p class="hint" id="quickInfo" aria-live="polite"></p><button class="pf-btn pf-btn--outline hold" type="button" id="quickOpen" aria-label="Punkt für einen Tag hinzufügen (lange drücken)">➕ Zusätzlicher Punkt</button></div>
   <dialog class="quick-dialog" id="quickDialog" aria-labelledby="quickTitle">
     <h2 id="quickTitle">➕ Zusätzlicher Punkt</h2>
     <p class="hint">Gilt nur für einen Tag und verschwindet danach von selbst.</p>
@@ -431,7 +435,7 @@
       <div class="field"><label for="quickKid">Für</label><select id="quickKid"><option value="0">Kind 1</option><option value="1">Kind 2</option><option value="2">beide</option></select></div>
       <div class="field"><label for="quickDay">Wann?</label><select id="quickDay"></select></div>
     </form>
-    <div class="dialog-actions"><button class="pf-btn pf-btn--secondary" type="button" id="quickCancel">Abbrechen</button><button class="pf-btn pf-btn--primary" type="button" id="quickAdd">➕ Hinzufügen</button></div>
+    <div class="dialog-actions"><button class="pf-btn pf-btn--outline" type="button" id="quickCancel">Abbrechen</button><button class="pf-btn pf-btn--primary" type="button" id="quickAdd">➕ Hinzufügen</button></div>
   </dialog>
   <div class="status" id="allReady" role="status">🎉 Beide sind startklar! Jetzt können wir gemeinsam los.</div>
   <section class="tip pf-card">
@@ -440,7 +444,7 @@
   </section>
   <div class="footer">
     <p class="privacy">🔒 Diese Seite funktioniert ohne Internet. Namen und Häkchen bleiben nur in diesem Browser gespeichert. An einem neuen Tag werden die Häkchen automatisch zurückgesetzt. Solange die Seite offen ist, bleibt das Display unter der Woche bis 5 Minuten nach der Abfahrt an; zur Abfahrt klingelt ein Wecker. Am Wochenende und in den Ferien gibt es stattdessen eine Erinnerung.</p>
-    <div class="actions"><button class="pf-btn pf-btn--primary" type="button" id="print">🖨️ Drucken</button> <button class="pf-btn pf-btn--secondary" type="button" id="reset">↺ Häkchen für heute löschen</button></div>
+    <div class="actions"><button class="pf-btn pf-btn--primary" type="button" id="print">🖨️ Drucken</button> <button class="pf-btn pf-btn--outline" type="button" id="reset">↺ Häkchen für heute löschen</button></div>
   </div>
   <details class="plan pf-card" id="namesCard">
     <summary>👧 Namen der Kinder</summary>
@@ -621,7 +625,7 @@ function renderRules(){
     const when=document.createElement('span');when.className='when';
     if(r.date)when.textContent=shortDate(parseDay(r.date))+' · einmalig';
     else{const next=nextDates(r.cron,1,d=>holidaySkips(r)&&isHoliday(d))[0];const code=document.createElement('code');code.textContent=r.cron;when.append(code,next?' · nächstes Mal '+shortDate(next):' · kein Termin in Sicht');}
-    const del=document.createElement('button');del.type='button';del.className='pf-btn pf-btn--secondary hold';del.textContent='🗑️ Löschen';del.setAttribute('aria-label',r.text+' löschen (lange drücken)');
+    const del=document.createElement('button');del.type='button';del.className='pf-btn pf-btn--outline hold';del.textContent='🗑️ Löschen';del.setAttribute('aria-label',r.text+' löschen (lange drücken)');
     onHold(del,'Zum Löschen lange drücken.','„'+r.text+'“ löschen?',()=>{state.rules=state.rules.filter(x=>x!==r);save();render();$('ruleInfo').textContent='🗑️ „'+r.text+'“ gelöscht.';});
     li.append(what,when,del);return li;
   }));

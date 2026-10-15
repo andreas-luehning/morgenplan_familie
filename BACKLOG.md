@@ -131,6 +131,8 @@
 
 **Ziel:** Alle Knöpfe und Flächen sind gut zu erkennen.
 
+**Teilweise umgesetzt (v21):** Zweitrangige Knöpfe nutzen die neue Styleguide-Variante `pf-btn--outline` (weiß, Rand und Kante in Orange, dunkle Schrift) statt Orange mit dunkler Schrift. Damit hebt sich auch „↩ Zurück zu heute“ vom orangen Planungs-Balken ab. Offen: Abstimmung mit den Lieblingsfarben der Kinder, Prüfung auf dem echten Gerät in hellem Licht.
+
 - Orange Knöpfe (`pf-btn--secondary`, z. B. „↺ Häkchen löschen“, „🗑️ Löschen“, „↩ Zurück zu heute“) sind teils schlecht zu sehen. Gemessen: Die Schrift auf Orange ist gut lesbar (Kontrast 5,2 : 1), aber der Knopf hebt sich kaum vom Hintergrund ab (1,9 : 1 auf Creme, 2,1 : 1 auf Weiß; empfohlen sind mindestens 3 : 1).
 - Ideen: kräftigeres Orange oder dunklerer Rand, Umriss-Stil für zweitrangige Knöpfe, und die Farben insgesamt mit den Lieblingsfarben der Kinder (Blau/Rot, Lila) abstimmen.
 - Die Farben kommen aus `styleguide/playful-ui.css` und sind in `index.html` eingebettet. Änderungen am besten im Styleguide machen und neu einbetten.
@@ -155,6 +157,7 @@ Neueste Version oben. Die Version steht in `sw.js` und unten in der App.
 
 | Version | Branch | Änderung |
 |---|---|---|
+| v21 | `feature/8-ferien` | Backlog 8 (teilweise): Neue Knopf-Variante `pf-btn--outline` im Styleguide (weiß mit orangem Rand) für „Zusätzlicher Punkt“, „Häkchen löschen“, „Löschen“, „Abbrechen“ und „Zurück zu heute“. Lange-Drücken-Balken darauf in Orange. Bei „Besondere Tage“ bricht der Name auf dem Handy nicht mehr mitten im Wort um. |
 | v20 | `feature/8-ferien` | Kopf auf dem Handy dezenter: schlanke Pillen für Abfahrt, Weg und Ferien, kürzere Beschriftungen, Ferien-Ende als „bis 20.10.“ zum Antippen. Fehler behoben: Der Wochenstreifen blättert jetzt wochenweise mit, wenn man mit › über die 7 Tage hinaus geht. |
 | v19 | `feature/8-ferien` | Backlog 12: Knopf „🏖️ Ferien“ im Kopf (lange drücken), optional mit Enddatum. Ferientage sind wie Wochenende, regelmäßige Morgen-Punkte wie der Sportbeutel entfallen, „Heute noch“ bleibt. |
 | v18 | `feature/7-kopf-tage` | Tablet hochkant (z. B. Galaxy Tab S6 Lite, 800 px): Kopf schon unter 960 px Breite untereinander, vorher war die Titelspalte neben der Tageskarte zu schmal. |

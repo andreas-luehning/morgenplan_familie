@@ -104,6 +104,9 @@
 .pf-btn--primary:active{box-shadow:0 2px 0 var(--pf-btn1-edge);}
 .pf-btn--secondary{color:var(--pf-btn2-ink);background:var(--pf-btn2);box-shadow:0 5px 0 var(--pf-btn2-edge);}
 .pf-btn--secondary:active{box-shadow:0 2px 0 var(--pf-btn2-edge);}
+/* Umriss: zweitrangiger Knopf, der sich auch auf farbigen Flächen abhebt (weiß mit Rand in der Sekundärfarbe). */
+.pf-btn--outline{color:var(--pf-ink);background:var(--pf-card);box-shadow:inset 0 0 0 2px var(--pf-btn2),0 5px 0 var(--pf-btn2-edge);}
+.pf-btn--outline:active{box-shadow:inset 0 0 0 2px var(--pf-btn2),0 2px 0 var(--pf-btn2-edge);}
 .pf-btn--danger{color:#c0392b;background:#fff;border:2px solid #e6b3aa;box-shadow:none;}
 .pf-btn--danger:active{background:#fdece9;transform:translateY(1px);}
 

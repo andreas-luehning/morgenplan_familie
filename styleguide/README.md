@@ -29,7 +29,7 @@ Komponenten (haptische 3D-Buttons, Pillen-Menü, Elfenbein-Kacheln, Holzdübel-B
 - **Barrierearm:** `prefers-reduced-motion` wird respektiert; Aktionsschrift ist kräftig (800).
 
 ## Komponentenklassen (Auszug)
-`pf-btn` (`--primary`/`--secondary`/`--danger`), `pf-card`, `pf-pill-nav` + `pf-seg` +
+`pf-btn` (`--primary`/`--secondary`/`--outline`/`--danger`), `pf-card`, `pf-pill-nav` + `pf-seg` +
 `pf-pill-ind`, `pf-chip`, `pf-toggle`, `pf-readout`, `pf-tile`, `pf-board`, `pf-socket`
 (`.is-filled` = Holzdübel).
 
