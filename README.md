@@ -8,6 +8,7 @@ Checkliste für zwei Kinder als installierbare Web-App (PWA). Sie funktioniert o
 - **📋 Heute noch:** Zweite Seite für das tägliche To-do am Nachmittag, z. B. Hausaufgaben, Leseübung, Hörspiel. Erreichbar per Wischen oder über die Punkte unten.
 - **Tageskarte oben:** Großes Datum mit ‹ › und ein Streifen mit den nächsten 7 Tagen. Ein anderer Tag zeigt die Liste für diesen Tag (Abhaken erst am Tag selbst); über „➕ Zusätzlicher Punkt“ lässt er sich fest einplanen.
 - **Abfahrt:** Unter der Woche bleibt das Display bis 5 Minuten nach der Abfahrt an. Zur Abfahrtszeit klingelt ein Wecker mit Hinweis „Jetzt geht's los!“. Am Wochenende kommt stattdessen eine leise Erinnerung, falls noch etwas offen ist.
+- **🏖️ Ferien:** Knopf im Kopf, per langem Drücken ein- und ausschalten, optional „bis“ mit Enddatum. In den Ferien ist jeder Tag wie ein Wochenende: kein Wecker, keine Tasche, und regelmäßige Morgen-Punkte wie der Sportbeutel entfallen. „Heute noch“ und einmalige Punkte bleiben.
 - **Besondere Tage** (unten auf der Seite): Punkte, die nur an bestimmten Tagen auftauchen. Sie können regelmäßig sein (cron-Regel, z. B. `* * 2` = dienstags, `* * 1#1` = 1. Montag im Monat) oder einmalig (an einem Datum bzw. nur morgen). Hinzufügen und Löschen nur per langem Drücken, damit Kinder nichts versehentlich ändern.
 - **Zusätzlicher Punkt:** Knopf unter den Karten für schnelle Punkte für heute oder morgen, z. B. am Vorabend „Geschenk mitnehmen“.
 - **Liste testen für Tag:** Vorschau der Checkliste für ein beliebiges Datum, ohne Abhaken.

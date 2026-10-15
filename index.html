@@ -244,6 +244,13 @@
     #transportField{padding:4px 6px}
     .trip-chip input,.trip-chip select{width:auto;min-height:40px;padding:4px 10px;border:0;border-radius:var(--pf-radius-pill);background:var(--pf-card);font-weight:800;font-size:1.05rem;cursor:pointer}
     .trip .hint{margin:0;flex-basis:100%}
+    .trip .hint:empty{display:none}
+    #holidayChip{padding:4px 6px;gap:4px;max-width:100%}
+    .holiday-btn{flex:none;white-space:nowrap;min-height:40px;padding:4px 14px;border:0;border-radius:var(--pf-radius-pill);background:var(--pf-card);color:var(--pf-ink);font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer}
+    .holiday-btn[aria-pressed="true"]{background:var(--pf-accent);color:#fff}
+    #holidayUntilField{display:inline-flex;align-items:center;gap:6px;padding-left:6px;min-width:0}
+    #holidayUntil{min-width:0}
+    #holidayUntilField[hidden]{display:none}
     .plan+.plan{margin-top:16px}
     .head.fading h1,.head.fading .sub{opacity:0}
     .day-card{grid-area:day;width:100%;padding:12px 12px 8px;border-radius:var(--pf-radius-sm);background:var(--pf-bg);transition:box-shadow .2s}
@@ -387,6 +394,8 @@
     <div class="trip" id="trip">
       <label class="trip-chip" for="departure"><span id="timeLabel">🚪 Wir gehen los um</span><input type="time" id="departure" value="07:45"></label>
       <span class="trip-chip" id="transportField"><select id="transport" aria-label="Heute geht's"><option value="🚶 zu Fuß">🚶 zu Fuß</option><option value="🚲 mit dem Fahrrad">🚲 mit dem Fahrrad</option><option value="🛴 mit dem Roller">🛴 mit dem Roller</option><option value="🚗 mit dem Auto">🚗 mit dem Auto</option><option value="🚌 mit Bus oder Bahn">🚌 mit Bus oder Bahn</option></select></span>
+      <span class="trip-chip" id="holidayChip"><button class="holiday-btn hold" type="button" id="holidayBtn" aria-pressed="false">🏖️ Ferien</button><label id="holidayUntilField" hidden>bis <input type="date" id="holidayUntil" aria-label="Ferien bis (leer = bis zum Ausschalten)"></label></span>
+      <p class="hint" id="holidayInfo" aria-live="polite"></p>
       <p class="hint" id="awake" hidden></p>
     </div>
     <p class="sub" id="sub">Wir werden Schritt für Schritt fertig. Jedes Kind hat seine eigene Liste. <strong>Wir machen kein Wettrennen.</strong> Bei Bedarf helfen die Erwachsenen.</p>
@@ -424,7 +433,7 @@
     <p>Erst fertig machen. Wenn danach noch Zeit ist, ist Spielen dran. Wenn nicht, wartet das Spiel auf später. <strong>Du darfst um Hilfe bitten!</strong></p>
   </section>
   <div class="footer">
-    <p class="privacy">🔒 Diese Seite funktioniert ohne Internet. Namen und Häkchen bleiben nur in diesem Browser gespeichert. An einem neuen Tag werden die Häkchen automatisch zurückgesetzt. Solange die Seite offen ist, bleibt das Display unter der Woche bis 5 Minuten nach der Abfahrt an; zur Abfahrt klingelt ein Wecker. Am Wochenende gibt es stattdessen eine Erinnerung.</p>
+    <p class="privacy">🔒 Diese Seite funktioniert ohne Internet. Namen und Häkchen bleiben nur in diesem Browser gespeichert. An einem neuen Tag werden die Häkchen automatisch zurückgesetzt. Solange die Seite offen ist, bleibt das Display unter der Woche bis 5 Minuten nach der Abfahrt an; zur Abfahrt klingelt ein Wecker. Am Wochenende und in den Ferien gibt es stattdessen eine Erinnerung.</p>
     <div class="actions"><button class="pf-btn pf-btn--primary" type="button" id="print">🖨️ Drucken</button> <button class="pf-btn pf-btn--secondary" type="button" id="reset">↺ Häkchen für heute löschen</button></div>
   </div>
   <details class="plan pf-card" id="namesCard">
@@ -528,14 +537,22 @@ function parseCron(expr){
 }
 const cronCache=new Map();
 function cronMatches(expr,date){if(!cronCache.has(expr))cronCache.set(expr,parseCron(expr));const test=cronCache.get(expr);return !!test&&test(date);}
-function nextDates(expr,count){const out=[],d=new Date();d.setHours(12,0,0,0);
-  for(let n=0;n<800&&out.length<count;n++,d.setDate(d.getDate()+1))if(cronMatches(expr,d))out.push(new Date(d));return out;}
+function nextDates(expr,count,skip=()=>false){const out=[],d=new Date();d.setHours(12,0,0,0);
+  for(let n=0;n<800&&out.length<count;n++,d.setDate(d.getDate()+1))if(cronMatches(expr,d)&&!skip(d))out.push(new Date(d));return out;}
 const shortDate=d=>new Intl.DateTimeFormat('de-DE',{weekday:'short',day:'numeric',month:'numeric'}).format(d);
 // Eine Regel hat entweder cron (wiederkehrend) oder date (einmalig, YYYY-MM-DD).
 const DATE_RE=/^\d{4}-\d{2}-\d{2}$/;
 const validRule=r=>r&&typeof r==='object'&&typeof r.id==='string'&&typeof r.emoji==='string'&&typeof r.text==='string'&&[0,1,2].includes(r.kid)
   &&(r.list===undefined||r.list==='heute')&&(typeof r.date==='string'?DATE_RE.test(r.date):typeof r.cron==='string'&&!!parseCron(r.cron));
 const ruleMatches=(r,day)=>r.date?r.date===localDate(day):cronMatches(r.cron,day);
+// Ferien gelten ab dem Tag des Einschaltens bis zum Enddatum, ohne Enddatum bis zum Ausschalten. Ein Ferientag ist wie ein Wochenende.
+const isHoliday=day=>{const h=state.holiday,k=localDate(day);return !!h&&k>=h.from&&(!h.until||k<=h.until);};
+const isSchoolDay=(day=new Date())=>cronMatches(SCHOOL_DAYS,day)&&!isHoliday(day);
+const stepActive=(cron,day)=>!cron||(cron===SCHOOL_DAYS?isSchoolDay(day):cronMatches(cron,day));
+// In den Ferien entfallen die regelmäßigen Punkte am Morgen (z. B. Sportbeutel). „Heute noch“ und einmalige Punkte bleiben.
+const holidaySkips=r=>!!r.cron&&!r.list;
+const ruleActive=(r,day)=>ruleMatches(r,day)&&!(holidaySkips(r)&&isHoliday(day));
+const pruneHoliday=h=>h&&h.until&&h.until<localDate()?null:h;
 const parseDay=key=>{const [y,m,d]=key.split('-').map(Number);return new Date(y,m-1,d,12);};
 const dayFromToday=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d;};
 // Einmalige Punkte von vergangenen Tagen aufräumen.
@@ -543,12 +560,13 @@ const pruneRules=rules=>rules.filter(r=>!r.date||r.date>=localDate());
 // Vorlagen für häufige Zusatzpunkte.
 const TEMPLATES=[['🏊','Schwimmsachen'],['🖍️','Bastelsachen'],['🎁','Geschenk'],['☂️','Regensachen']];
 function localDate(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
-const defaults=()=>({date:localDate(),names:['',''],departure:'07:45',weekendTime:'10:00',transport:'🚶 zu Fuß',alarmFor:'',rules:defaultRules(),seeded:['heute'],checked:[Array(steps.length).fill(false),Array(steps.length).fill(false)],extraChecked:[{},{}]});
+const defaults=()=>({date:localDate(),names:['',''],departure:'07:45',weekendTime:'10:00',holiday:null,transport:'🚶 zu Fuß',alarmFor:'',rules:defaultRules(),seeded:['heute'],checked:[Array(steps.length).fill(false),Array(steps.length).fill(false)],extraChecked:[{},{}]});
 function load(){let saved;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}const fresh=defaults();if(!saved||typeof saved!=='object')return fresh;
   if(Array.isArray(saved.names))fresh.names=saved.names.slice(0,2).map(x=>typeof x==='string'?x:'');
   if(typeof saved.departure==='string'&&/^\d{2}:\d{2}$/.test(saved.departure))fresh.departure=saved.departure;
   if(typeof saved.weekendTime==='string'&&/^\d{2}:\d{2}$/.test(saved.weekendTime))fresh.weekendTime=saved.weekendTime;
   if(typeof saved.alarmFor==='string')fresh.alarmFor=saved.alarmFor;
+  const h=saved.holiday;if(h&&typeof h==='object'&&DATE_RE.test(h.from)&&(h.until===''||DATE_RE.test(h.until)))fresh.holiday=pruneHoliday({from:h.from,until:h.until});
   if([...$('transport').options].some(o=>o.value===saved.transport))fresh.transport=saved.transport;
   if(Array.isArray(saved.rules))fresh.rules=pruneRules(saved.rules.filter(validRule));
   // Geräte mit gespeicherten Regeln bekommen die Vorgaben für „Heute noch“ einmalig dazu.
@@ -561,17 +579,17 @@ let state=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){/* private mode: usable without saving */}}
 function clearChecks(){state.checked=[Array(steps.length).fill(false),Array(steps.length).fill(false)];state.extraChecked=[{},{}];}
 // Um Mitternacht: Ist der geplante Tag jetzt heute, endet die Planung von selbst (setPreview).
-function syncDay(){if(state.date!==localDate()){state.date=localDate();clearChecks();state.rules=pruneRules(state.rules);save();if(preview)setPreview(localDate(preview));else render();}}
+function syncDay(){if(state.date!==localDate()){state.date=localDate();clearChecks();state.rules=pruneRules(state.rules);state.holiday=pruneHoliday(state.holiday);save();if(preview)setPreview(localDate(preview));else render();}}
 // Heutige Liste eines Kindes: die heute gültigen festen Schritte, die Punkte besonderer Tage vor dem letzten Schritt.
 // In der Vorschau (preview gesetzt) gilt ein anderer Tag. Abhaken geht dort nicht, Häkchen zählen erst am Tag selbst.
 let preview=null,page='morgen';
 function itemsFor(i,list=page){
   const day=preview||new Date();
   const own=(key,saved)=>preview?{get:()=>false,set:()=>{}}:saved;
-  if(list==='heute')return state.rules.filter(r=>r.list==='heute'&&(r.kid===i||r.kid===2)&&ruleMatches(r,day))
+  if(list==='heute')return state.rules.filter(r=>r.list==='heute'&&(r.kid===i||r.kid===2)&&ruleActive(r,day))
     .map(r=>({emoji:r.emoji,text:r.text,...own(r.id,{get:()=>state.extraChecked[i][r.id]===true,set:v=>{state.extraChecked[i][r.id]=v;}})}));
-  const items=steps.map(([emoji,text,cron],j)=>cron&&!cronMatches(cron,day)?null:{emoji,text,...own('s'+j,{get:()=>state.checked[i][j],set:v=>{state.checked[i][j]=v;}})}).filter(Boolean);
-  const extras=state.rules.filter(r=>!r.list&&(r.kid===i||r.kid===2)&&ruleMatches(r,day))
+  const items=steps.map(([emoji,text,cron],j)=>!stepActive(cron,day)?null:{emoji,text,...own('s'+j,{get:()=>state.checked[i][j],set:v=>{state.checked[i][j]=v;}})}).filter(Boolean);
+  const extras=state.rules.filter(r=>!r.list&&(r.kid===i||r.kid===2)&&ruleActive(r,day))
     .map(r=>({emoji:r.emoji,text:r.text,...own(r.id,{get:()=>state.extraChecked[i][r.id]===true,set:v=>{state.extraChecked[i][r.id]=v;}})}));
   items.splice(items.length-1,0,...extras);return items;
 }
@@ -596,7 +614,7 @@ function renderRules(){
     const what=document.createElement('span');what.className='what';what.textContent=r.emoji+' '+r.text+' · '+(r.kid===2?'beide':kidName(r.kid))+(r.list==='heute'?' · 📋 Heute noch':'');
     const when=document.createElement('span');when.className='when';
     if(r.date)when.textContent=shortDate(parseDay(r.date))+' · einmalig';
-    else{const next=nextDates(r.cron,1)[0];const code=document.createElement('code');code.textContent=r.cron;when.append(code,next?' · nächstes Mal '+shortDate(next):' · kein Termin in Sicht');}
+    else{const next=nextDates(r.cron,1,d=>holidaySkips(r)&&isHoliday(d))[0];const code=document.createElement('code');code.textContent=r.cron;when.append(code,next?' · nächstes Mal '+shortDate(next):' · kein Termin in Sicht');}
     const del=document.createElement('button');del.type='button';del.className='pf-btn pf-btn--secondary hold';del.textContent='🗑️ Löschen';del.setAttribute('aria-label',r.text+' löschen (lange drücken)');
     onHold(del,'Zum Löschen lange drücken.','„'+r.text+'“ löschen?',()=>{state.rules=state.rules.filter(x=>x!==r);save();render();$('ruleInfo').textContent='🗑️ „'+r.text+'“ gelöscht.';});
     li.append(what,when,del);return li;
@@ -627,7 +645,7 @@ function render(){
   }
   $('allReady').textContent=page==='heute'?'🎉 Alles erledigt für heute! Jetzt ist Freizeit.':'🎉 Beide sind startklar! Jetzt können wir gemeinsam los.';
   $('allReady').classList.toggle('visible',!preview&&[0,1].every(i=>itemsFor(i).every(it=>it.get())));
-  renderRules();renderDayMode();renderDays();
+  renderRules();renderDayMode();renderDays();renderHoliday();
 }
 // Kopf: großes Datum mit Pfeilen und ein Streifen mit den nächsten Tagen. Ein anderer Tag als heute ist die Planung (preview).
 const STRIP_DAYS=7;
@@ -635,14 +653,14 @@ const dayOffset=d=>Math.round((parseDay(localDate(d))-dayFromToday(0))/864e5);
 const relDay=n=>n===0?'Heute':n===1?'Morgen':n===-1?'Gestern':n>0?'In '+n+' Tagen':'Vor '+(-n)+' Tagen';
 const showDay=n=>setPreview(localDate(dayFromToday(n)));
 // Kleine Bilder im Streifen: besondere Punkte am Morgen und einmalige Punkte, nicht das tägliche To-do.
-const dayMarks=day=>[...new Set(state.rules.filter(r=>(!r.list||r.date)&&ruleMatches(r,day)).map(r=>r.emoji))].slice(0,2).join('');
+const dayMarks=day=>[...new Set([...(isHoliday(day)?['🏖️']:[]),...state.rules.filter(r=>(!r.list||r.date)&&ruleActive(r,day)).map(r=>r.emoji)])].slice(0,2).join('');
 const stripDays=[...Array(STRIP_DAYS)].map((_,k)=>{
   const b=document.createElement('button');b.type='button';b.className='day-btn';
   b.innerHTML='<span class="wd"></span><span class="num"></span><span class="marks" aria-hidden="true"></span>';
   b.addEventListener('click',()=>showDay(k));$('dayStrip').append(b);return b;});
 function renderDays(){
   const day=preview||dayFromToday(0),n=dayOffset(day);
-  $('dayRel').textContent=relDay(n);
+  $('dayRel').textContent=relDay(n)+(isHoliday(day)?' · 🏖️ Ferien':'');
   $('dayWd').textContent=new Intl.DateTimeFormat('de-DE',{weekday:'long'}).format(day);
   $('dayDm').textContent=new Intl.DateTimeFormat('de-DE',{day:'numeric',month:'long',year:'numeric'}).format(day);
   $('dayPrev').disabled=n<=0;
@@ -652,17 +670,16 @@ function renderDays(){
     b.classList.toggle('is-today',k===0);
     b.querySelector('.num').textContent=d.getDate();
     b.querySelector('.marks').textContent=dayMarks(d);
-    b.classList.toggle('weekend',wd===0||wd===6);b.classList.toggle('is-active',k===n);
+    b.classList.toggle('weekend',wd===0||wd===6||isHoliday(d));b.classList.toggle('is-active',k===n);
     b.setAttribute('aria-pressed',String(k===n));
-    b.setAttribute('aria-label',relDay(k)+', '+new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long'}).format(d));});
+    b.setAttribute('aria-label',relDay(k)+', '+new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long'}).format(d)+(isHoliday(d)?', Ferien':''));});
 }
 $('dayPrev').addEventListener('click',()=>showDay(dayOffset(preview||new Date())-1));
 $('dayNext').addEventListener('click',()=>showDay(dayOffset(preview||new Date())+1));
 // Die Namen trägt man nur einmal ein. Solange keiner eingetragen ist, ist der Kasten aufgeklappt.
 $('namesCard').open=!state.names.some(n=>n.trim());
 for(let i=0;i<2;i++){$('name'+i).value=state.names[i];$('name'+i).addEventListener('input',e=>{state.names[i]=e.target.value.slice(0,28);save();render();});}
-// Unter der Woche ist das Zeitfeld die Abfahrt, am Wochenende die Erinnerungszeit.
-const isSchoolDay=()=>cronMatches(SCHOOL_DAYS,new Date());
+// Unter der Woche ist das Zeitfeld die Abfahrt, am Wochenende und in den Ferien die Erinnerungszeit.
 const timeKey=()=>isSchoolDay()?'departure':'weekendTime';
 function renderDayMode(){
   const school=isSchoolDay();
@@ -671,6 +688,25 @@ function renderDayMode(){
   if(document.activeElement!==$('departure'))$('departure').value=state[timeKey()];
 }
 $('departure').addEventListener('change',e=>{if(/^\d{2}:\d{2}$/.test(e.target.value)){state[timeKey()]=e.target.value;save();}});
+// Ferien nur per langem Drücken umschalten, damit Kinder nicht aus Versehen den Wecker abschalten.
+function renderHoliday(){
+  const on=!!state.holiday;
+  $('holidayBtn').setAttribute('aria-pressed',String(on));
+  $('holidayBtn').setAttribute('aria-label',on?'Ferien ausschalten (lange drücken)':'Ferien einschalten (lange drücken)');
+  $('holidayUntilField').hidden=!on;
+  if(on&&document.activeElement!==$('holidayUntil')){$('holidayUntil').min=localDate();$('holidayUntil').value=state.holiday.until;}
+}
+onHold($('holidayBtn'),'Zum Umschalten lange drücken.','Ferien ein- oder ausschalten?',()=>{
+  state.holiday=state.holiday?null:{from:localDate(),until:''};
+  // Ist die Zeit für heute schon vorbei, nicht sofort nachträglich klingeln oder erinnern.
+  if(Date.now()>=timeToday(state[timeKey()]).getTime())state.alarmFor=localDate()+' '+state[timeKey()];
+  save();render();
+  $('holidayInfo').textContent=state.holiday?'🏖️ Schöne Ferien! Kein Wecker, keine Tasche, kein Sportbeutel. Mit einem Enddatum gehen die Ferien danach von selbst aus.':'🎒 Ferien sind aus. Unter der Woche gilt wieder der Schulmorgen.';
+},'holidayInfo',HOLD_ADD_MS);
+$('holidayUntil').addEventListener('change',e=>{if(!state.holiday)return;const v=e.target.value;
+  if(v&&(!DATE_RE.test(v)||v<localDate())){e.target.value=state.holiday.until;$('holidayInfo').textContent='⚠️ Bitte ein Datum ab heute wählen.';return;}
+  state.holiday.until=v;save();render();
+  $('holidayInfo').textContent=v?'🏖️ Ferien bis '+shortDate(parseDay(v))+'. Danach gilt wieder der Schulmorgen.':'🏖️ Ferien ohne Enddatum. Zum Ausschalten lange drücken.';});
 $('transport').value=state.transport;$('transport').addEventListener('change',e=>{state.transport=e.target.value;save();});
 $('reset').addEventListener('click',()=>{if(confirm('Alle Häkchen für heute löschen? Die Namen und der Plan bleiben erhalten.')){clearChecks();save();render();}});
 $('print').addEventListener('click',()=>window.print());
@@ -810,7 +846,7 @@ function checkDeparture(){
   $('awake').hidden=!wakeLock;$('awake').textContent='🔆 Das Display bleibt bis '+clock(new Date(awakeUntil))+' Uhr an.';
   if(now>=dep&&now<awakeUntil&&state.alarmFor!==key){state.alarmFor=key;save();showLeave();}
 }
-// Wochenende: kein Wecker und kein Dauer-Display. Einmal ab der Erinnerungszeit ein Hinweis, falls noch etwas offen ist.
+// Wochenende und Ferien: kein Wecker und kein Dauer-Display. Einmal ab der Erinnerungszeit ein Hinweis, falls noch etwas offen ist.
 function checkWeekend(){
   keepAwake(false);$('awake').hidden=true;
   const key=localDate()+' '+state.weekendTime;

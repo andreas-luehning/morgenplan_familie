@@ -28,7 +28,7 @@
 
 ### 3. ✅ Tagesabhängige Punkte mit Wiederholungsmustern
 
-**Umsetzung:** Regeln im cron-Format `Tag Monat Wochentag`, einstellbar in der App ganz unten unter „📅 Besondere Tage einstellen“. Erweiterungen: `1#1` = 1. Montag, `4L` = letzter Donnerstag, `L` im Tag = Monatsletzter. Voreingestellt: Sportbeutel dienstags für Kind 1 und freitags für Kind 2, Spielzeugtag am 1. Montag im Monat für Kind 2. Noch offen: „alle n Wochen“ (in cron nicht ausdrückbar) und Ferien-Ausnahmen.
+**Umsetzung:** Regeln im cron-Format `Tag Monat Wochentag`, einstellbar in der App ganz unten unter „📅 Besondere Tage einstellen“. Erweiterungen: `1#1` = 1. Montag, `4L` = letzter Donnerstag, `L` im Tag = Monatsletzter. Voreingestellt: Sportbeutel dienstags für Kind 1 und freitags für Kind 2, Spielzeugtag am 1. Montag im Monat für Kind 2. Noch offen: „alle n Wochen“ (in cron nicht ausdrückbar). Ferien siehe Punkt 12.
 
 **Ziel:** Punkte erscheinen nur an den Tagen in der Checkliste, an denen sie gebraucht werden, z. B. „🧸 Spielzeugtag“ oder „⚽ Sportbeutel“.
 
@@ -96,6 +96,17 @@
 - Fest planen: Das Schnell-Hinzufügen hat bei „Wann?“ jetzt die nächsten 14 Tage. Vorgewählt ist der angezeigte Tag.
 - Wischen: Die Karten folgen dem Finger, gleiten hinaus, und die neue Seite gleitet herein. Am Rand federn sie zurück. Auch das Tippen auf die Seitenpunkte ist animiert. Bei „Bewegung reduzieren“ gibt es keine Animation.
 
+### 12. ✅ Ferien
+
+**Ziel:** In den Ferien ist jeder Tag wie ein Wochenende, ohne dass man Regeln ändern muss.
+
+- Knopf „🏖️ Ferien“ im Kopf neben Abfahrt und Weg. Ein- und Ausschalten per langem Drücken (0,6 s), damit Kinder nicht aus Versehen den Wecker abschalten. Eingeschaltet ist der Knopf farbig.
+- Daneben „bis“ mit Datum. Mit Enddatum gehen die Ferien danach von selbst aus, ohne Enddatum bleiben sie an, bis man sie ausschaltet.
+- Ferientage sind wie Wochenende: kein Wecker und kein Dauer-Display, stattdessen die Erinnerung. „🎒 Tasche“ und „👟 Schuhe & Jacke“ entfallen.
+- Regelmäßige Punkte am Morgen (z. B. ⚽ Sportbeutel, 🧸 Spielzeug) entfallen, auch bei „nächstes Mal“. Einmalige Punkte und die Liste „📋 Heute noch“ bleiben.
+- Im Wochenstreifen sind Ferientage farbig wie Sa/So und haben ein 🏖️, die Tageskarte zeigt „· 🏖️ Ferien“.
+- Wird um- oder ausgeschaltet, nachdem die Zeit für heute schon vorbei ist, kommt heute kein nachträglicher Wecker und keine Erinnerung mehr.
+
 ## Wenn Zeit und Lust ist
 
 ### 4. Liste editierbar machen
@@ -143,6 +154,7 @@ Neueste Version oben. Die Version steht in `sw.js` und unten in der App.
 
 | Version | Branch | Änderung |
 |---|---|---|
+| v19 | `feature/8-ferien` | Backlog 12: Knopf „🏖️ Ferien“ im Kopf (lange drücken), optional mit Enddatum. Ferientage sind wie Wochenende, regelmäßige Morgen-Punkte wie der Sportbeutel entfallen, „Heute noch“ bleibt. |
 | v18 | `feature/7-kopf-tage` | Tablet hochkant (z. B. Galaxy Tab S6 Lite, 800 px): Kopf schon unter 960 px Breite untereinander, vorher war die Titelspalte neben der Tageskarte zu schmal. |
 | v17 | `feature/7-kopf-tage` | Eigener Einstellungs-Kasten oben entfällt: Abfahrt und Weg als Chips im Kopf, Namen zugeklappt unten in „👧 Namen der Kinder“. |
 | v16 | `feature/7-kopf-tage` | Titel und Tageskarte in einem gemeinsamen Kasten. An anderen Tagen als heute ist Abhaken gesperrt (auch bei „Liste testen für Tag“). |
