@@ -81,15 +81,19 @@
   --pf-title-a:#6f9e2c; --pf-title-b:#c9a227;
 }
 
-/* THEME: ADVENT — frostiges Hellblau (Schnee), Weihnachtsrot, Tannengrün, Kerzengelb.
-   „Erledigt" bleibt frisches Grün (--pf-btn1), damit es nicht mit dem Tannengrün verschwimmt. */
+/* THEME: ADVENT (dunkel) — Winternacht: Nachtblau, Kerzengold, Weihnachtsrot.
+   --pf-ink bleibt dunkel, weil es auf den hellen Elfenbein-Kacheln steht.
+   Seitentext auf dunklem Grund nutzt --pf-ink-on-bg. „Erledigt" bleibt frisches Grün. */
 [data-theme="advent"]{
-  --pf-bg:#eef8fc;
-  --pf-board:#6fae8a;  --pf-board-edge:#4b8a68;  --pf-label:#ffffff;
+  color-scheme:dark;
+  --pf-ink-on-bg:#f6f1e4;
+  --pf-card:#1b2a4d;   --pf-muted:#b7c2dd;       --pf-hair:rgba(255,255,255,.18);
+  --pf-bg:#0f1b36;
+  --pf-board:#2f7d57;  --pf-board-edge:#1f5c3f;  --pf-label:#ffffff;
   --pf-btn1:#7cbf55;   --pf-btn1-ink:#ffffff;    --pf-btn1-edge:#5c9d3a;
-  --pf-btn2:#f6cf4f;   --pf-btn2-ink:#5a4410;    --pf-btn2-edge:#dcae24;
-  --pf-accent:#e8383d; --pf-eyebrow:#1f8a4c;
-  --pf-title-a:#e8383d; --pf-title-b:#1f8a4c;
+  --pf-btn2:#f6cf4f;   --pf-btn2-ink:#4a3608;    --pf-btn2-edge:#d8a92a;
+  --pf-accent:#ff5a5f; --pf-eyebrow:#f6cf4f;
+  --pf-title-a:#ff6b6b; --pf-title-b:#f6cf4f;
 }
 
 /* THEME: ORIGINAL — Platzhalter.
@@ -270,18 +274,25 @@
     .task-text{font-size:1.12rem;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
     .ready{padding:13px 14px;margin-top:22px;border-radius:var(--pf-radius-sm);background:rgba(255,255,255,.7);color:var(--pf-ink);font-weight:700;line-height:1.5;overflow-wrap:anywhere}
     .ready.yes{background:var(--pf-btn1);color:var(--pf-btn1-ink);font-weight:800;box-shadow:0 4px 0 var(--pf-btn1-edge)}
-    [data-theme="advent"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='white'%3E%3Ccircle cx='20' cy='30' r='4'/%3E%3Ccircle cx='90' cy='12' r='2.5'/%3E%3Ccircle cx='160' cy='48' r='4.5'/%3E%3Ccircle cx='200' cy='110' r='3'/%3E%3Ccircle cx='60' cy='100' r='3'/%3E%3Ccircle cx='120' cy='140' r='4'/%3E%3Ccircle cx='30' cy='170' r='3'/%3E%3Ccircle cx='170' cy='190' r='2.5'/%3E%3Ccircle cx='100' cy='205' r='3.5'/%3E%3C/g%3E%3Cg fill='%23f6cf4f'%3E%3Cpath d='M140 90 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z'/%3E%3Cpath d='M45 140 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5z'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,#d9eef8 0%,#eef8fc 55%,#ffffff 100%);background-attachment:scroll}
-    [data-theme="advent"] body::before{content:"";position:absolute;top:0;left:0;right:0;height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='46' viewBox='0 0 200 46'%3E%3Cpath d='M0 4 Q25 30 50 4 Q75 30 100 4 Q125 30 150 4 Q175 30 200 4' fill='none' stroke='%232f7d57' stroke-width='2.5'/%3E%3Crect x='22.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='25' cy='25' rx='5.5' ry='7.5' fill='%23e8383d'/%3E%3Cellipse cx='23.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3Crect x='72.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='75' cy='25' rx='5.5' ry='7.5' fill='%23f6cf4f'/%3E%3Cellipse cx='73.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3Crect x='122.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='125' cy='25' rx='5.5' ry='7.5' fill='%233fae5a'/%3E%3Cellipse cx='123.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3Crect x='172.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='175' cy='25' rx='5.5' ry='7.5' fill='%234fa6d6'/%3E%3Cellipse cx='173.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3C/svg%3E") repeat-x top left;pointer-events:none}
-    [data-theme="advent"] body{position:relative}
+    [data-theme="advent"] body.pf-app{color:var(--pf-ink-on-bg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='white'%3E%3Ccircle cx='20' cy='30' r='2'/%3E%3Ccircle cx='90' cy='14' r='1.2'/%3E%3Ccircle cx='170' cy='50' r='2.4'/%3E%3Ccircle cx='215' cy='120' r='1.4'/%3E%3Ccircle cx='60' cy='110' r='1.6'/%3E%3Ccircle cx='130' cy='150' r='2.2'/%3E%3Ccircle cx='30' cy='190' r='1.4'/%3E%3Ccircle cx='185' cy='205' r='1.2'/%3E%3Ccircle cx='105' cy='225' r='1.8'/%3E%3C/g%3E%3Cg fill='%23f6cf4f'%3E%3Cpath d='M150 95 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z'/%3E%3Cpath d='M48 150 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5z'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(120% 55% at 50% -10%,#2a3f75 0%,#14234a 45%,#0b1530 100%);background-color:#0b1530;position:relative}
+    [data-theme="advent"] body::before{content:"";position:absolute;top:0;left:0;right:0;height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='46' viewBox='0 0 200 46'%3E%3Cpath d='M0 4 Q25 30 50 4 Q75 30 100 4 Q125 30 150 4 Q175 30 200 4' fill='none' stroke='%235fae7a' stroke-width='2.5'/%3E%3Crect x='22.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='25' cy='25' rx='5.5' ry='7.5' fill='%23e8383d'/%3E%3Cellipse cx='23.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3Crect x='72.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='75' cy='25' rx='5.5' ry='7.5' fill='%23f6cf4f'/%3E%3Cellipse cx='73.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3Crect x='122.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='125' cy='25' rx='5.5' ry='7.5' fill='%233fae5a'/%3E%3Cellipse cx='123.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3Crect x='172.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='175' cy='25' rx='5.5' ry='7.5' fill='%234fa6d6'/%3E%3Cellipse cx='173.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3C/svg%3E") repeat-x top left;pointer-events:none;filter:drop-shadow(0 0 4px rgba(255,220,120,.75))}
     [data-theme="advent"] main{padding-top:58px}
-    [data-theme="advent"] .card{position:relative}
-    [data-theme="advent"] .card::after{content:"⭐";position:absolute;top:-14px;right:-8px;font-size:1.8rem;transform:rotate(12deg);filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
-    [data-theme="advent"] .card.b::after{content:"🎄";right:auto;left:-8px;transform:rotate(-8deg)}
+    [data-theme="advent"] .top,[data-theme="advent"] .tip,[data-theme="advent"] .eltern{color:var(--pf-ink-on-bg);border:1px solid rgba(246,207,79,.25)}
     [data-theme="advent"] .top{border-top:6px solid var(--pf-accent)}
-    [data-theme="advent"] .tip{border-left-color:var(--pf-accent)}
-    [data-theme="advent"] .status.visible{background:linear-gradient(90deg,#e8383d,#3fae5a)}
-    @media print{[data-theme="advent"] body::before,[data-theme="advent"] .card::after{display:none}[data-theme="advent"] body{background:#fff}}
+    [data-theme="advent"] .tip{border-left:7px solid var(--pf-btn2)}
+    [data-theme="advent"] input,[data-theme="advent"] select{background:#101d3a;color:var(--pf-ink-on-bg)}
+    [data-theme="advent"] input:focus-visible,[data-theme="advent"] select:focus-visible,[data-theme="advent"] button:focus-visible,[data-theme="advent"] summary:focus-visible{outline-color:var(--pf-btn2)}
+    [data-theme="advent"] .task,[data-theme="advent"] .ready{color-scheme:light}
+    [data-theme="advent"] .task.done{background:linear-gradient(160deg,#e3f3d6,#cde9b8)}
+    [data-theme="advent"] .card{position:relative;box-shadow:0 8px 0 var(--kid-edge),0 0 28px rgba(246,207,79,.18),inset 0 2px 2px rgba(255,255,255,.4)}
+    [data-theme="advent"] .card::after{content:"⭐";position:absolute;top:-16px;right:-8px;font-size:1.9rem;transform:rotate(12deg);filter:drop-shadow(0 0 6px rgba(246,207,79,.8))}
+    [data-theme="advent"] .card.b::after{content:"🎄";right:-8px;transform:rotate(8deg);filter:drop-shadow(0 0 6px rgba(120,220,140,.6))}
+    [data-theme="advent"] .status.visible{background:linear-gradient(90deg,#d9363c,#2f9e57)}
+    @media print{[data-theme="advent"] body::before,[data-theme="advent"] .card::after,.eltern{display:none}[data-theme="advent"] body.pf-app{background:#fff;color:#000}}
     .tip{margin-top:32px;padding:20px 22px;border-left:7px solid var(--pf-btn2)}
+    .eltern{margin-top:28px;padding:16px 22px}
+    .eltern summary{cursor:pointer;font-weight:800;font-size:1.05rem;min-height:48px;display:flex;align-items:center}
+    .eltern .settings{margin-top:10px;max-width:420px}
     .tip h2{font-size:1.2rem;margin:0 0 8px}.tip p{margin:0;line-height:1.6}
     .footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
     .privacy{font-size:.85rem;line-height:1.6;max-width:60ch;color:var(--pf-muted)}
@@ -321,7 +332,6 @@
       <div class="field"><label for="name0">Name Kind 1</label><input id="name0" type="text" maxlength="28" autocomplete="off" placeholder="Kind 1"></div>
       <div class="field"><label for="name1">Name Kind 2</label><input id="name1" type="text" maxlength="28" autocomplete="off" placeholder="Kind 2"></div>
       <div class="field"><label for="departure">Wir gehen los um</label><input type="time" id="departure" value="07:45"></div>
-      <div class="field"><label for="theme">Aussehen</label><select id="theme"><option value="auto">Automatisch (Advent im Dezember)</option><option value="standard">Sommerlich bunt</option><option value="advent">Advent</option></select></div>
       <div class="field"><label for="transport">Heute geht's …</label><select id="transport"><option value="🚶 zu Fuß">🚶 zu Fuß</option><option value="🚲 mit dem Fahrrad">🚲 mit dem Fahrrad</option><option value="🛴 mit dem Roller">🛴 mit dem Roller</option><option value="🚗 mit dem Auto">🚗 mit dem Auto</option><option value="🚌 mit Bus oder Bahn">🚌 mit Bus oder Bahn</option></select></div>
     </div>
     <p class="hint">💚 Erwachsene legen Abfahrtszeit und Weg fest – am besten schon am Vorabend.</p>
@@ -343,6 +353,12 @@
     <h2>🧸 Und wann spielen wir?</h2>
     <p>Erst fertig machen. Wenn danach noch Zeit ist, ist Spielen dran. Wenn nicht, wartet das Spiel auf später. <strong>Du darfst um Hilfe bitten!</strong></p>
   </section>
+  <details class="eltern pf-card" id="eltern">
+    <summary>👪 Für Erwachsene</summary>
+    <div class="settings">
+      <div class="field"><label for="theme">Aussehen</label><select id="theme"><option value="standard">Normal</option><option value="advent">Advent (dunkel)</option></select></div>
+    </div>
+  </details>
   <div class="footer">
     <p class="privacy">🔒 Diese Seite funktioniert ohne Internet. Namen und Häkchen bleiben nur in diesem Browser gespeichert. An einem neuen Tag werden die Häkchen automatisch zurückgesetzt.</p>
     <div class="actions"><button class="pf-btn pf-btn--primary" type="button" id="print">🖨️ Drucken</button> <button class="pf-btn pf-btn--secondary" type="button" id="reset">↺ Häkchen für heute löschen</button></div>
@@ -354,11 +370,11 @@ const KEY='morgenplan-zwei-kinder-v1';
 const steps=[['🌤️','Aufgestanden'],['👕','Angezogen'],['🥣','Gefrühstückt'],['🪥','Zähne geputzt'],['🎒','Tasche ist bereit'],['👟','Schuhe & Jacke an']];
 const $=id=>document.getElementById(id);
 function localDate(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
-const defaults=()=>({date:localDate(),names:['',''],departure:'07:45',transport:'🚶 zu Fuß',theme:'auto',checked:[Array(steps.length).fill(false),Array(steps.length).fill(false)]});
+const defaults=()=>({date:localDate(),names:['',''],departure:'07:45',transport:'🚶 zu Fuß',theme:'standard',checked:[Array(steps.length).fill(false),Array(steps.length).fill(false)]});
 function load(){let saved;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}const fresh=defaults();if(!saved||typeof saved!=='object')return fresh;
   if(Array.isArray(saved.names))fresh.names=saved.names.slice(0,2).map(x=>typeof x==='string'?x:'');
   if(typeof saved.departure==='string'&&/^\d{2}:\d{2}$/.test(saved.departure))fresh.departure=saved.departure;
-  if(['auto','standard','advent'].includes(saved.theme))fresh.theme=saved.theme;
+  if(['standard','advent'].includes(saved.theme))fresh.theme=saved.theme;
   if([...$('transport').options].some(o=>o.value===saved.transport))fresh.transport=saved.transport;
   if(saved.date===fresh.date&&Array.isArray(saved.checked))fresh.checked=[0,1].map(i=>Array.isArray(saved.checked[i])?steps.map((_,j)=>saved.checked[i][j]===true):Array(steps.length).fill(false));
   return fresh;
@@ -366,8 +382,8 @@ function load(){let saved;try{saved=JSON.parse(localStorage.getItem(KEY)||'null'
 let state=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){/* private mode: usable without saving */}}
 function syncDay(){if(state.date!==localDate()){state.date=localDate();state.checked=[Array(steps.length).fill(false),Array(steps.length).fill(false)];save();render();}}
-function activeTheme(){if(state.theme==='standard'||state.theme==='advent')return state.theme;const d=new Date(),m=d.getMonth(),t=d.getDate();return (m===11||(m===0&&t<=6))?'advent':'standard';}
-function applyTheme(){const t=activeTheme();document.documentElement.setAttribute('data-theme',t);const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',t==='advent'?'#eef8fc':'#fbf4e4');const icon=document.querySelector('h1.pf-title');if(icon&&icon.firstChild)icon.firstChild.textContent=(t==='advent'?'🎄':'🌞')+' ';}
+function activeTheme(){return state.theme==='advent'?'advent':'standard';}
+function applyTheme(){const t=activeTheme();document.documentElement.setAttribute('data-theme',t);const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',t==='advent'?'#0b1530':'#fbf4e4');const icon=document.querySelector('h1.pf-title');if(icon&&icon.firstChild)icon.firstChild.textContent=(t==='advent'?'🎄':'🌞')+' ';}
 function render(){applyTheme();
   const now=new Date();$('date').textContent=new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
   for(let i=0;i<2;i++){

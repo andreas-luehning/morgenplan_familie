@@ -64,15 +64,19 @@
   --pf-title-a:#6f9e2c; --pf-title-b:#c9a227;
 }
 
-/* THEME: ADVENT — frostiges Hellblau (Schnee), Weihnachtsrot, Tannengrün, Kerzengelb.
-   „Erledigt" bleibt frisches Grün (--pf-btn1), damit es nicht mit dem Tannengrün verschwimmt. */
+/* THEME: ADVENT (dunkel) — Winternacht: Nachtblau, Kerzengold, Weihnachtsrot.
+   --pf-ink bleibt dunkel, weil es auf den hellen Elfenbein-Kacheln steht.
+   Seitentext auf dunklem Grund nutzt --pf-ink-on-bg. „Erledigt" bleibt frisches Grün. */
 [data-theme="advent"]{
-  --pf-bg:#eef8fc;
-  --pf-board:#6fae8a;  --pf-board-edge:#4b8a68;  --pf-label:#ffffff;
+  color-scheme:dark;
+  --pf-ink-on-bg:#f6f1e4;
+  --pf-card:#1b2a4d;   --pf-muted:#b7c2dd;       --pf-hair:rgba(255,255,255,.18);
+  --pf-bg:#0f1b36;
+  --pf-board:#2f7d57;  --pf-board-edge:#1f5c3f;  --pf-label:#ffffff;
   --pf-btn1:#7cbf55;   --pf-btn1-ink:#ffffff;    --pf-btn1-edge:#5c9d3a;
-  --pf-btn2:#f6cf4f;   --pf-btn2-ink:#5a4410;    --pf-btn2-edge:#dcae24;
-  --pf-accent:#e8383d; --pf-eyebrow:#1f8a4c;
-  --pf-title-a:#e8383d; --pf-title-b:#1f8a4c;
+  --pf-btn2:#f6cf4f;   --pf-btn2-ink:#4a3608;    --pf-btn2-edge:#d8a92a;
+  --pf-accent:#ff5a5f; --pf-eyebrow:#f6cf4f;
+  --pf-title-a:#ff6b6b; --pf-title-b:#f6cf4f;
 }
 
 /* THEME: ORIGINAL — Platzhalter.
