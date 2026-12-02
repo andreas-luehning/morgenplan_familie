@@ -81,15 +81,15 @@
   --pf-title-a:#6f9e2c; --pf-title-b:#c9a227;
 }
 
-/* THEME: ADVENT — warmes Creme, Tannengrün, Weihnachtsrot, Kerzengelb.
+/* THEME: ADVENT — frostiges Hellblau (Schnee), Weihnachtsrot, Tannengrün, Kerzengelb.
    „Erledigt" bleibt frisches Grün (--pf-btn1), damit es nicht mit dem Tannengrün verschwimmt. */
 [data-theme="advent"]{
-  --pf-bg:#fbf1e2;
+  --pf-bg:#eef8fc;
   --pf-board:#6fae8a;  --pf-board-edge:#4b8a68;  --pf-label:#ffffff;
   --pf-btn1:#7cbf55;   --pf-btn1-ink:#ffffff;    --pf-btn1-edge:#5c9d3a;
   --pf-btn2:#f6cf4f;   --pf-btn2-ink:#5a4410;    --pf-btn2-edge:#dcae24;
-  --pf-accent:#d9473f; --pf-eyebrow:#2f7d57;
-  --pf-title-a:#d9473f; --pf-title-b:#2f7d57;
+  --pf-accent:#e8383d; --pf-eyebrow:#1f8a4c;
+  --pf-title-a:#e8383d; --pf-title-b:#1f8a4c;
 }
 
 /* THEME: ORIGINAL — Platzhalter.
@@ -270,8 +270,17 @@
     .task-text{font-size:1.12rem;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
     .ready{padding:13px 14px;margin-top:22px;border-radius:var(--pf-radius-sm);background:rgba(255,255,255,.7);color:var(--pf-ink);font-weight:700;line-height:1.5;overflow-wrap:anywhere}
     .ready.yes{background:var(--pf-btn1);color:var(--pf-btn1-ink);font-weight:800;box-shadow:0 4px 0 var(--pf-btn1-edge)}
-    [data-theme="advent"] body{background-image:radial-gradient(circle at 12% 18%,rgba(246,207,79,.55) 0 3px,transparent 4px),radial-gradient(circle at 86% 10%,rgba(246,207,79,.55) 0 3px,transparent 4px),radial-gradient(circle at 70% 42%,rgba(47,125,87,.18) 0 2px,transparent 3px),radial-gradient(circle at 25% 60%,rgba(217,71,63,.16) 0 2px,transparent 3px)}
+    [data-theme="advent"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='white'%3E%3Ccircle cx='20' cy='30' r='4'/%3E%3Ccircle cx='90' cy='12' r='2.5'/%3E%3Ccircle cx='160' cy='48' r='4.5'/%3E%3Ccircle cx='200' cy='110' r='3'/%3E%3Ccircle cx='60' cy='100' r='3'/%3E%3Ccircle cx='120' cy='140' r='4'/%3E%3Ccircle cx='30' cy='170' r='3'/%3E%3Ccircle cx='170' cy='190' r='2.5'/%3E%3Ccircle cx='100' cy='205' r='3.5'/%3E%3C/g%3E%3Cg fill='%23f6cf4f'%3E%3Cpath d='M140 90 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z'/%3E%3Cpath d='M45 140 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5z'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,#d9eef8 0%,#eef8fc 55%,#ffffff 100%);background-attachment:scroll}
+    [data-theme="advent"] body::before{content:"";position:absolute;top:0;left:0;right:0;height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='46' viewBox='0 0 200 46'%3E%3Cpath d='M0 4 Q25 30 50 4 Q75 30 100 4 Q125 30 150 4 Q175 30 200 4' fill='none' stroke='%232f7d57' stroke-width='2.5'/%3E%3Crect x='22.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='25' cy='25' rx='5.5' ry='7.5' fill='%23e8383d'/%3E%3Cellipse cx='23.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3Crect x='72.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='75' cy='25' rx='5.5' ry='7.5' fill='%23f6cf4f'/%3E%3Cellipse cx='73.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3Crect x='122.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='125' cy='25' rx='5.5' ry='7.5' fill='%233fae5a'/%3E%3Cellipse cx='123.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3Crect x='172.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='175' cy='25' rx='5.5' ry='7.5' fill='%234fa6d6'/%3E%3Cellipse cx='173.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3C/svg%3E") repeat-x top left;pointer-events:none}
+    [data-theme="advent"] body{position:relative}
+    [data-theme="advent"] main{padding-top:58px}
+    [data-theme="advent"] .card{position:relative}
+    [data-theme="advent"] .card::after{content:"⭐";position:absolute;top:-14px;right:-8px;font-size:1.8rem;transform:rotate(12deg);filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+    [data-theme="advent"] .card.b::after{content:"🎄";right:auto;left:-8px;transform:rotate(-8deg)}
+    [data-theme="advent"] .top{border-top:6px solid var(--pf-accent)}
     [data-theme="advent"] .tip{border-left-color:var(--pf-accent)}
+    [data-theme="advent"] .status.visible{background:linear-gradient(90deg,#e8383d,#3fae5a)}
+    @media print{[data-theme="advent"] body::before,[data-theme="advent"] .card::after{display:none}[data-theme="advent"] body{background:#fff}}
     .tip{margin-top:32px;padding:20px 22px;border-left:7px solid var(--pf-btn2)}
     .tip h2{font-size:1.2rem;margin:0 0 8px}.tip p{margin:0;line-height:1.6}
     .footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
@@ -358,7 +367,7 @@ let state=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){/* private mode: usable without saving */}}
 function syncDay(){if(state.date!==localDate()){state.date=localDate();state.checked=[Array(steps.length).fill(false),Array(steps.length).fill(false)];save();render();}}
 function activeTheme(){if(state.theme==='standard'||state.theme==='advent')return state.theme;const d=new Date(),m=d.getMonth(),t=d.getDate();return (m===11||(m===0&&t<=6))?'advent':'standard';}
-function applyTheme(){const t=activeTheme();document.documentElement.setAttribute('data-theme',t);const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',t==='advent'?'#fbf1e2':'#fbf4e4');const icon=document.querySelector('h1.pf-title');if(icon&&icon.firstChild)icon.firstChild.textContent=(t==='advent'?'🎄':'🌞')+' ';}
+function applyTheme(){const t=activeTheme();document.documentElement.setAttribute('data-theme',t);const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',t==='advent'?'#eef8fc':'#fbf4e4');const icon=document.querySelector('h1.pf-title');if(icon&&icon.firstChild)icon.firstChild.textContent=(t==='advent'?'🎄':'🌞')+' ';}
 function render(){applyTheme();
   const now=new Date();$('date').textContent=new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
   for(let i=0;i<2;i++){

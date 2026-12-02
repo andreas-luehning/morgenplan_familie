@@ -64,15 +64,15 @@
   --pf-title-a:#6f9e2c; --pf-title-b:#c9a227;
 }
 
-/* THEME: ADVENT — warmes Creme, Tannengrün, Weihnachtsrot, Kerzengelb.
+/* THEME: ADVENT — frostiges Hellblau (Schnee), Weihnachtsrot, Tannengrün, Kerzengelb.
    „Erledigt" bleibt frisches Grün (--pf-btn1), damit es nicht mit dem Tannengrün verschwimmt. */
 [data-theme="advent"]{
-  --pf-bg:#fbf1e2;
+  --pf-bg:#eef8fc;
   --pf-board:#6fae8a;  --pf-board-edge:#4b8a68;  --pf-label:#ffffff;
   --pf-btn1:#7cbf55;   --pf-btn1-ink:#ffffff;    --pf-btn1-edge:#5c9d3a;
   --pf-btn2:#f6cf4f;   --pf-btn2-ink:#5a4410;    --pf-btn2-edge:#dcae24;
-  --pf-accent:#d9473f; --pf-eyebrow:#2f7d57;
-  --pf-title-a:#d9473f; --pf-title-b:#2f7d57;
+  --pf-accent:#e8383d; --pf-eyebrow:#1f8a4c;
+  --pf-title-a:#e8383d; --pf-title-b:#1f8a4c;
 }
 
 /* THEME: ORIGINAL — Platzhalter.
