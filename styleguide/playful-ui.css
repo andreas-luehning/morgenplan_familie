@@ -2,7 +2,7 @@
    PLAYFUL UI — Design-Tokens & Komponenten
    Herkunft: Genius Square Trainer. Farben aus der „Playful"-Buchpalette.
    Verwendung: <link rel="stylesheet" href="playful-ui.css">
-   Theme wechseln: <html data-theme="koralle"> (standard | koralle | mint)
+   Theme wechseln: <html data-theme="koralle"> (standard | koralle | mint | advent)
    ===================================================================== */
 
 :root{
@@ -62,6 +62,17 @@
   --pf-btn2:#fcf3b9;   --pf-btn2-ink:#5a5a1c;    --pf-btn2-edge:#ddd28f;
   --pf-accent:#7aa63f; --pf-eyebrow:#7aa63f;
   --pf-title-a:#6f9e2c; --pf-title-b:#c9a227;
+}
+
+/* THEME: ADVENT — warmes Creme, Tannengrün, Weihnachtsrot, Kerzengelb.
+   „Erledigt" bleibt frisches Grün (--pf-btn1), damit es nicht mit dem Tannengrün verschwimmt. */
+[data-theme="advent"]{
+  --pf-bg:#fbf1e2;
+  --pf-board:#6fae8a;  --pf-board-edge:#4b8a68;  --pf-label:#ffffff;
+  --pf-btn1:#7cbf55;   --pf-btn1-ink:#ffffff;    --pf-btn1-edge:#5c9d3a;
+  --pf-btn2:#f6cf4f;   --pf-btn2-ink:#5a4410;    --pf-btn2-edge:#dcae24;
+  --pf-accent:#d9473f; --pf-eyebrow:#2f7d57;
+  --pf-title-a:#d9473f; --pf-title-b:#2f7d57;
 }
 
 /* THEME: ORIGINAL — Platzhalter.

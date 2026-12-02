@@ -12,7 +12,7 @@ Komponenten (haptische 3D-Buttons, Pillen-Menü, Elfenbein-Kacheln, Holzdübel-B
 ## Einbinden
 ```html
 <link rel="stylesheet" href="playful-ui.css">
-<html data-theme="standard">   <!-- standard | koralle | mint -->
+<html data-theme="standard">   <!-- standard | koralle | mint | advent -->
 ```
 
 ## Prinzipien

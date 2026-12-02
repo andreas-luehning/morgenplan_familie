@@ -19,7 +19,7 @@
    PLAYFUL UI — Design-Tokens & Komponenten
    Herkunft: Genius Square Trainer. Farben aus der „Playful"-Buchpalette.
    Verwendung: <link rel="stylesheet" href="playful-ui.css">
-   Theme wechseln: <html data-theme="koralle"> (standard | koralle | mint)
+   Theme wechseln: <html data-theme="koralle"> (standard | koralle | mint | advent)
    ===================================================================== */
 
 :root{
@@ -79,6 +79,17 @@
   --pf-btn2:#fcf3b9;   --pf-btn2-ink:#5a5a1c;    --pf-btn2-edge:#ddd28f;
   --pf-accent:#7aa63f; --pf-eyebrow:#7aa63f;
   --pf-title-a:#6f9e2c; --pf-title-b:#c9a227;
+}
+
+/* THEME: ADVENT — warmes Creme, Tannengrün, Weihnachtsrot, Kerzengelb.
+   „Erledigt" bleibt frisches Grün (--pf-btn1), damit es nicht mit dem Tannengrün verschwimmt. */
+[data-theme="advent"]{
+  --pf-bg:#fbf1e2;
+  --pf-board:#6fae8a;  --pf-board-edge:#4b8a68;  --pf-label:#ffffff;
+  --pf-btn1:#7cbf55;   --pf-btn1-ink:#ffffff;    --pf-btn1-edge:#5c9d3a;
+  --pf-btn2:#f6cf4f;   --pf-btn2-ink:#5a4410;    --pf-btn2-edge:#dcae24;
+  --pf-accent:#d9473f; --pf-eyebrow:#2f7d57;
+  --pf-title-a:#d9473f; --pf-title-b:#2f7d57;
 }
 
 /* THEME: ORIGINAL — Platzhalter.
@@ -225,8 +236,8 @@
       --kid-lila:#b491e8; --kid-lila-edge:#8f6bc6;
       --kid-lila-deep:#5e2f96; --kid-lila-deep-edge:#40196d;
     }
-    .card.a{--kid:var(--pf-board);--kid-edge:var(--pf-board-edge);--kid-ink:var(--pf-ink);
-      --tag:var(--pf-accent);--tag-edge:var(--kid-red-edge);--tag-ink:#fff}
+    .card.a{--kid:#69c3ef;--kid-edge:#3f94c6;--kid-ink:var(--pf-ink);
+      --tag:#eb5b44;--tag-edge:var(--kid-red-edge);--tag-ink:#fff}
     .card.b{--kid:var(--kid-lila);--kid-edge:var(--kid-lila-edge);--kid-ink:var(--pf-ink);
       --tag:var(--kid-lila-deep);--tag-edge:var(--kid-lila-deep-edge);--tag-ink:#fff}
     *{box-sizing:border-box}
@@ -259,6 +270,8 @@
     .task-text{font-size:1.12rem;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
     .ready{padding:13px 14px;margin-top:22px;border-radius:var(--pf-radius-sm);background:rgba(255,255,255,.7);color:var(--pf-ink);font-weight:700;line-height:1.5;overflow-wrap:anywhere}
     .ready.yes{background:var(--pf-btn1);color:var(--pf-btn1-ink);font-weight:800;box-shadow:0 4px 0 var(--pf-btn1-edge)}
+    [data-theme="advent"] body{background-image:radial-gradient(circle at 12% 18%,rgba(246,207,79,.55) 0 3px,transparent 4px),radial-gradient(circle at 86% 10%,rgba(246,207,79,.55) 0 3px,transparent 4px),radial-gradient(circle at 70% 42%,rgba(47,125,87,.18) 0 2px,transparent 3px),radial-gradient(circle at 25% 60%,rgba(217,71,63,.16) 0 2px,transparent 3px)}
+    [data-theme="advent"] .tip{border-left-color:var(--pf-accent)}
     .tip{margin-top:32px;padding:20px 22px;border-left:7px solid var(--pf-btn2)}
     .tip h2{font-size:1.2rem;margin:0 0 8px}.tip p{margin:0;line-height:1.6}
     .footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
@@ -299,6 +312,7 @@
       <div class="field"><label for="name0">Name Kind 1</label><input id="name0" type="text" maxlength="28" autocomplete="off" placeholder="Kind 1"></div>
       <div class="field"><label for="name1">Name Kind 2</label><input id="name1" type="text" maxlength="28" autocomplete="off" placeholder="Kind 2"></div>
       <div class="field"><label for="departure">Wir gehen los um</label><input type="time" id="departure" value="07:45"></div>
+      <div class="field"><label for="theme">Aussehen</label><select id="theme"><option value="auto">Automatisch (Advent im Dezember)</option><option value="standard">Sommerlich bunt</option><option value="advent">Advent</option></select></div>
       <div class="field"><label for="transport">Heute geht's …</label><select id="transport"><option value="🚶 zu Fuß">🚶 zu Fuß</option><option value="🚲 mit dem Fahrrad">🚲 mit dem Fahrrad</option><option value="🛴 mit dem Roller">🛴 mit dem Roller</option><option value="🚗 mit dem Auto">🚗 mit dem Auto</option><option value="🚌 mit Bus oder Bahn">🚌 mit Bus oder Bahn</option></select></div>
     </div>
     <p class="hint">💚 Erwachsene legen Abfahrtszeit und Weg fest – am besten schon am Vorabend.</p>
@@ -331,10 +345,11 @@ const KEY='morgenplan-zwei-kinder-v1';
 const steps=[['🌤️','Aufgestanden'],['👕','Angezogen'],['🥣','Gefrühstückt'],['🪥','Zähne geputzt'],['🎒','Tasche ist bereit'],['👟','Schuhe & Jacke an']];
 const $=id=>document.getElementById(id);
 function localDate(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
-const defaults=()=>({date:localDate(),names:['',''],departure:'07:45',transport:'🚶 zu Fuß',checked:[Array(steps.length).fill(false),Array(steps.length).fill(false)]});
+const defaults=()=>({date:localDate(),names:['',''],departure:'07:45',transport:'🚶 zu Fuß',theme:'auto',checked:[Array(steps.length).fill(false),Array(steps.length).fill(false)]});
 function load(){let saved;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}const fresh=defaults();if(!saved||typeof saved!=='object')return fresh;
   if(Array.isArray(saved.names))fresh.names=saved.names.slice(0,2).map(x=>typeof x==='string'?x:'');
   if(typeof saved.departure==='string'&&/^\d{2}:\d{2}$/.test(saved.departure))fresh.departure=saved.departure;
+  if(['auto','standard','advent'].includes(saved.theme))fresh.theme=saved.theme;
   if([...$('transport').options].some(o=>o.value===saved.transport))fresh.transport=saved.transport;
   if(saved.date===fresh.date&&Array.isArray(saved.checked))fresh.checked=[0,1].map(i=>Array.isArray(saved.checked[i])?steps.map((_,j)=>saved.checked[i][j]===true):Array(steps.length).fill(false));
   return fresh;
@@ -342,7 +357,9 @@ function load(){let saved;try{saved=JSON.parse(localStorage.getItem(KEY)||'null'
 let state=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){/* private mode: usable without saving */}}
 function syncDay(){if(state.date!==localDate()){state.date=localDate();state.checked=[Array(steps.length).fill(false),Array(steps.length).fill(false)];save();render();}}
-function render(){
+function activeTheme(){if(state.theme==='standard'||state.theme==='advent')return state.theme;const d=new Date(),m=d.getMonth(),t=d.getDate();return (m===11||(m===0&&t<=6))?'advent':'standard';}
+function applyTheme(){const t=activeTheme();document.documentElement.setAttribute('data-theme',t);const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',t==='advent'?'#fbf1e2':'#fbf4e4');const icon=document.querySelector('h1.pf-title');if(icon&&icon.firstChild)icon.firstChild.textContent=(t==='advent'?'🎄':'🌞')+' ';}
+function render(){applyTheme();
   const now=new Date();$('date').textContent=new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
   for(let i=0;i<2;i++){
     const name=state.names[i].trim()||`Kind ${i+1}`;
@@ -368,6 +385,7 @@ function render(){
 }
 for(let i=0;i<2;i++){$('name'+i).value=state.names[i];$('name'+i).addEventListener('input',e=>{state.names[i]=e.target.value.slice(0,28);save();render();});}
 $('departure').value=state.departure;$('departure').addEventListener('change',e=>{state.departure=e.target.value;save();});
+$('theme').value=state.theme;$('theme').addEventListener('change',e=>{state.theme=e.target.value;save();render();});
 $('transport').value=state.transport;$('transport').addEventListener('change',e=>{state.transport=e.target.value;save();});
 $('reset').addEventListener('click',()=>{if(confirm('Alle Häkchen für heute löschen? Die Namen und der Plan bleiben erhalten.')){state.checked=[Array(steps.length).fill(false),Array(steps.length).fill(false)];save();render();}});
 $('print').addEventListener('click',()=>window.print());
