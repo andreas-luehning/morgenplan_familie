@@ -19,7 +19,7 @@
    PLAYFUL UI — Design-Tokens & Komponenten
    Herkunft: Genius Square Trainer. Farben aus der „Playful"-Buchpalette.
    Verwendung: <link rel="stylesheet" href="playful-ui.css">
-   Theme wechseln: <html data-theme="koralle"> (standard | koralle | mint | advent)
+   Theme wechseln: <html data-theme="koralle"> (standard | koralle | mint | advent | advent-schnee | advent-kerze)
    ===================================================================== */
 
 :root{
@@ -94,6 +94,26 @@
   --pf-btn2:#f6cf4f;   --pf-btn2-ink:#4a3608;    --pf-btn2-edge:#d8a92a;
   --pf-accent:#ff5a5f; --pf-eyebrow:#f6cf4f;
   --pf-title-a:#ff6b6b; --pf-title-b:#f6cf4f;
+}
+
+/* THEME: ADVENT (SCHNEE) — hell: Schneehimmel, Weihnachtsrot, Tannengrün, Kerzengelb. */
+[data-theme="advent-schnee"]{
+  --pf-bg:#eef8fc;
+  --pf-board:#6fae8a;  --pf-board-edge:#4b8a68;  --pf-label:#ffffff;
+  --pf-btn1:#7cbf55;   --pf-btn1-ink:#ffffff;    --pf-btn1-edge:#5c9d3a;
+  --pf-btn2:#f6cf4f;   --pf-btn2-ink:#4a3608;    --pf-btn2-edge:#d8a92a;
+  --pf-accent:#e8383d; --pf-eyebrow:#1f8a4c;
+  --pf-title-a:#e8383d; --pf-title-b:#1f8a4c;
+}
+
+/* THEME: ADVENT (KERZENSCHEIN) — hell und warm: Creme, Kerzengold, dunkles Weihnachtsrot, Tannengrün. */
+[data-theme="advent-kerze"]{
+  --pf-bg:#fbecd6;     --pf-card:#fffaf2;        --pf-muted:#8a6f52;
+  --pf-board:#2f6b3a;  --pf-board-edge:#1f4e29;  --pf-label:#ffffff;
+  --pf-btn1:#7cbf55;   --pf-btn1-ink:#ffffff;    --pf-btn1-edge:#5c9d3a;
+  --pf-btn2:#e9b949;   --pf-btn2-ink:#4a3208;    --pf-btn2-edge:#c9962a;
+  --pf-accent:#c8312f; --pf-eyebrow:#b07a12;
+  --pf-title-a:#c8312f; --pf-title-b:#2f6b3a;
 }
 
 /* THEME: ORIGINAL — Platzhalter.
@@ -363,20 +383,24 @@
     .ready{padding:13px 14px;margin-top:22px;border-radius:var(--pf-radius-sm);background:rgba(255,255,255,.7);color:var(--pf-ink);font-weight:700;line-height:1.5;overflow-wrap:anywhere}
     .ready.yes{background:var(--pf-btn1);color:var(--pf-btn1-ink);font-weight:800;box-shadow:0 4px 0 var(--pf-btn1-edge)}
     [data-theme="advent"] body.pf-app{color:var(--pf-ink);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='white'%3E%3Ccircle cx='20' cy='30' r='2'/%3E%3Ccircle cx='90' cy='14' r='1.2'/%3E%3Ccircle cx='170' cy='50' r='2.4'/%3E%3Ccircle cx='215' cy='120' r='1.4'/%3E%3Ccircle cx='60' cy='110' r='1.6'/%3E%3Ccircle cx='130' cy='150' r='2.2'/%3E%3Ccircle cx='30' cy='190' r='1.4'/%3E%3Ccircle cx='185' cy='205' r='1.2'/%3E%3Ccircle cx='105' cy='225' r='1.8'/%3E%3C/g%3E%3Cg fill='%23f6cf4f'%3E%3Cpath d='M150 95 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z'/%3E%3Cpath d='M48 150 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5z'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(120% 55% at 50% -10%,#2a3f75 0%,#14234a 45%,#0b1530 100%);background-color:#0b1530;position:relative}
-    [data-theme="advent"] body::before{content:"";position:absolute;top:0;left:0;right:0;height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='46' viewBox='0 0 200 46'%3E%3Cpath d='M0 4 Q25 30 50 4 Q75 30 100 4 Q125 30 150 4 Q175 30 200 4' fill='none' stroke='%235fae7a' stroke-width='2.5'/%3E%3Crect x='22.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='25' cy='25' rx='5.5' ry='7.5' fill='%23e8383d'/%3E%3Cellipse cx='23.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3Crect x='72.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='75' cy='25' rx='5.5' ry='7.5' fill='%23f6cf4f'/%3E%3Cellipse cx='73.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3Crect x='122.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='125' cy='25' rx='5.5' ry='7.5' fill='%233fae5a'/%3E%3Cellipse cx='123.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3Crect x='172.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='175' cy='25' rx='5.5' ry='7.5' fill='%234fa6d6'/%3E%3Cellipse cx='173.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3C/svg%3E") repeat-x top left;pointer-events:none;filter:drop-shadow(0 0 4px rgba(255,220,120,.75))}
-    [data-theme="advent"] main{padding-top:58px}
+    [data-season="advent"] body::before{content:"";position:absolute;top:0;left:0;right:0;height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='46' viewBox='0 0 200 46'%3E%3Cpath d='M0 4 Q25 30 50 4 Q75 30 100 4 Q125 30 150 4 Q175 30 200 4' fill='none' stroke='%235fae7a' stroke-width='2.5'/%3E%3Crect x='22.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='25' cy='25' rx='5.5' ry='7.5' fill='%23e8383d'/%3E%3Cellipse cx='23.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3Crect x='72.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='75' cy='25' rx='5.5' ry='7.5' fill='%23f6cf4f'/%3E%3Cellipse cx='73.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3Crect x='122.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='125' cy='25' rx='5.5' ry='7.5' fill='%233fae5a'/%3E%3Cellipse cx='123.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3Crect x='172.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='175' cy='25' rx='5.5' ry='7.5' fill='%234fa6d6'/%3E%3Cellipse cx='173.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3C/svg%3E") repeat-x top left;pointer-events:none;filter:drop-shadow(0 0 4px rgba(255,220,120,.75))}
+    [data-season="advent"] main{padding-top:58px}
     [data-theme="advent"] .card,[data-theme="advent"] .preview-bar{--pf-ink:#33291b;color-scheme:light}
     [data-theme="advent"] .head,[data-theme="advent"] .tip,[data-theme="advent"] .plan{border:1px solid rgba(246,207,79,.25)}
-    [data-theme="advent"] .head{border-top:6px solid var(--pf-accent)}
+    [data-season="advent"] .head{border-top:6px solid var(--pf-accent)}
     [data-theme="advent"] .plan code{background:rgba(255,255,255,.12)}
-    [data-theme="advent"] .tip{border-left:7px solid var(--pf-btn2)}
+    [data-season="advent"] .tip{border-left:7px solid var(--pf-btn2)}
     [data-theme="advent"] input:focus-visible,[data-theme="advent"] select:focus-visible,[data-theme="advent"] button:focus-visible,[data-theme="advent"] summary:focus-visible{outline-color:var(--pf-btn2)}
     [data-theme="advent"] .task.done{background:linear-gradient(160deg,#e3f3d6,#cde9b8)}
-    [data-theme="advent"] .card{position:relative;box-shadow:0 8px 0 var(--kid-edge),0 0 28px rgba(246,207,79,.18),inset 0 2px 2px rgba(255,255,255,.4)}
-    [data-theme="advent"] .card::after{content:"⭐";position:absolute;top:-16px;right:-8px;font-size:1.9rem;transform:rotate(12deg);filter:drop-shadow(0 0 6px rgba(246,207,79,.8))}
-    [data-theme="advent"] .card.b::after{content:"🎄";right:-8px;transform:rotate(8deg);filter:drop-shadow(0 0 6px rgba(120,220,140,.6))}
-    [data-theme="advent"] .status.visible{background:linear-gradient(90deg,#d9363c,#2f9e57)}
-    @media print{[data-theme="advent"] body::before,[data-theme="advent"] .card::after{display:none}[data-theme="advent"] body.pf-app{background:#fff;--pf-ink:#33291b;--pf-card:#fff;color:#000}}
+    [data-season="advent"] .card{position:relative;box-shadow:0 8px 0 var(--kid-edge),0 0 28px rgba(246,207,79,.18),inset 0 2px 2px rgba(255,255,255,.4)}
+    [data-season="advent"] .card::after{content:"⭐";position:absolute;top:-16px;right:-8px;font-size:1.9rem;transform:rotate(12deg);filter:drop-shadow(0 0 6px rgba(246,207,79,.8))}
+    [data-season="advent"] .card.b::after{content:"🎄";right:-8px;transform:rotate(8deg);filter:drop-shadow(0 0 6px rgba(120,220,140,.6))}
+    [data-season="advent"] .status.visible{background:linear-gradient(90deg,#d9363c,#2f9e57)}
+    [data-theme="advent-schnee"] body.pf-app{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='white'%3E%3Ccircle cx='20' cy='30' r='4'/%3E%3Ccircle cx='90' cy='12' r='2.5'/%3E%3Ccircle cx='160' cy='48' r='4.5'/%3E%3Ccircle cx='200' cy='110' r='3'/%3E%3Ccircle cx='60' cy='100' r='3'/%3E%3Ccircle cx='120' cy='140' r='4'/%3E%3Ccircle cx='30' cy='170' r='3'/%3E%3Ccircle cx='170' cy='190' r='2.5'/%3E%3Ccircle cx='100' cy='205' r='3.5'/%3E%3C/g%3E%3Cg fill='%23f6cf4f'%3E%3Cpath d='M140 90 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z'/%3E%3Cpath d='M45 140 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5z'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,#cfe8f5 0%,#e6f4fb 45%,#ffffff 100%);background-color:#eef8fc}
+    [data-theme="advent-kerze"] body.pf-app{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='%23e0a93a' opacity='.55'%3E%3Cpath d='M40 40 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z'/%3E%3Cpath d='M180 120 l2.5 7.5 7.5 2.5 -7.5 2.5 -2.5 7.5 -2.5 -7.5 -7.5 -2.5 7.5 -2.5z'/%3E%3Cpath d='M90 200 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z'/%3E%3C/g%3E%3Cg fill='%23c8312f' opacity='.18'%3E%3Ccircle cx='150' cy='30' r='3'/%3E%3Ccircle cx='30' cy='140' r='2.5'/%3E%3Ccircle cx='210' cy='210' r='3'/%3E%3C/g%3E%3Cg fill='%232f6b3a' opacity='.18'%3E%3Ccircle cx='110' cy='90' r='2.5'/%3E%3Ccircle cx='220' cy='60' r='2'/%3E%3Ccircle cx='60' cy='230' r='2'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(120% 60% at 50% -10%,#fff6e3 0%,#fbecd6 55%,#f6e0c4 100%);background-color:#fbecd6}
+    [data-theme="advent-kerze"] .head{background:linear-gradient(180deg,#fffaf2,#fff3e2)}
+    [data-theme="advent-kerze"] .card{box-shadow:0 8px 0 var(--kid-edge),0 0 26px rgba(224,169,58,.35),inset 0 2px 2px rgba(255,255,255,.4)}
+    @media print{[data-season="advent"] body::before,[data-season="advent"] .card::after{display:none}[data-season="advent"] body.pf-app{background:#fff;--pf-ink:#33291b;--pf-card:#fff;color:#000}}
     .tip{margin-top:32px;padding:20px 22px;border-left:7px solid var(--pf-btn2)}
     .look .settings{max-width:420px}
     .tip h2{font-size:1.2rem;margin:0 0 8px}.tip p{margin:0;line-height:1.6}
@@ -510,7 +534,7 @@
   <details class="plan look pf-card" id="lookCard">
     <summary>🎨 Aussehen</summary>
     <div class="settings">
-      <div class="field"><label for="theme">Thema</label><select id="theme"><option value="standard">Normal</option><option value="advent">Advent (dunkel)</option></select></div>
+      <div class="field"><label for="theme">Thema</label><select id="theme"><option value="standard">Normal</option><option value="advent">Advent (dunkel)</option><option value="advent-schnee">Advent (Schnee, hell)</option><option value="advent-kerze">Advent (Kerzenschein, hell)</option></select></div>
     </div>
   </details>
   <p class="version" id="version"></p>
@@ -525,6 +549,9 @@
 <script>
 'use strict';
 const KEY='morgenplan-zwei-kinder-v1';
+// Wählbare Themen (Kasten „Aussehen“). Alle advent-… teilen sich die Zierde über data-season.
+const THEMES=['standard','advent','advent-schnee','advent-kerze'];
+const THEME_COLOR={standard:'#fbf4e4',advent:'#0b1530','advent-schnee':'#cfe8f5','advent-kerze':'#fbecd6'};
 // Feste Schritte. Der dritte Eintrag ist optional eine cron-Regel (siehe parseCron), an welchen Tagen der Schritt gilt.
 const SCHOOL_DAYS='* * 1-5';
 const steps=[['🌤️','Aufgestanden'],['👕','Angezogen'],['🥣','Gefrühstückt'],['🪥','Zähne geputzt'],['🎀','Haare gebürstet & Frisur gemacht'],
@@ -614,7 +641,7 @@ function load(){let saved;try{saved=JSON.parse(localStorage.getItem(KEY)||'null'
   if(typeof saved.weekendTime==='string'&&/^\d{2}:\d{2}$/.test(saved.weekendTime))fresh.weekendTime=saved.weekendTime;
   if(typeof saved.alarmFor==='string')fresh.alarmFor=saved.alarmFor;
   const h=saved.holiday;if(h&&typeof h==='object'&&DATE_RE.test(h.from)&&(h.until===''||DATE_RE.test(h.until)))fresh.holiday=pruneHoliday({from:h.from,until:h.until});
-  if(['standard','advent'].includes(saved.theme))fresh.theme=saved.theme;
+  if(THEMES.includes(saved.theme))fresh.theme=saved.theme;
   if([...$('transport').options].some(o=>o.value===saved.transport))fresh.transport=saved.transport;
   if(Array.isArray(saved.rules))fresh.rules=pruneRules(saved.rules.filter(validRule));
   // Geräte mit gespeicherten Regeln bekommen die Vorgaben für „Heute noch“ einmalig dazu.
@@ -668,9 +695,12 @@ function renderRules(){
     li.append(what,when,del);return li;
   }));
 }
-function activeTheme(){return state.theme==='advent'?'advent':'standard';}
-function applyTheme(){const t=activeTheme();document.documentElement.setAttribute('data-theme',t);const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',t==='advent'?'#0b1530':'#fbf4e4');
-  const icon=$('title').firstChild;if(page==='morgen'&&icon&&icon.nodeType===3)icon.textContent=t==='advent'?'🎄 ':'🌞 ';}
+function activeTheme(){return THEMES.includes(state.theme)?state.theme:'standard';}
+function applyTheme(){const t=activeTheme(),advent=t.startsWith('advent');
+  document.documentElement.setAttribute('data-theme',t);
+  if(advent)document.documentElement.setAttribute('data-season','advent');else document.documentElement.removeAttribute('data-season');
+  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',THEME_COLOR[t]);
+  const icon=$('title').firstChild;if(page==='morgen'&&icon&&icon.nodeType===3)icon.textContent=advent?'🎄 ':'🌞 ';}
 function render(){applyTheme();
   for(let i=0;i<2;i++){
     const name=kidName(i),items=itemsFor(i);

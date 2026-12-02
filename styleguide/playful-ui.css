@@ -2,7 +2,7 @@
    PLAYFUL UI — Design-Tokens & Komponenten
    Herkunft: Genius Square Trainer. Farben aus der „Playful"-Buchpalette.
    Verwendung: <link rel="stylesheet" href="playful-ui.css">
-   Theme wechseln: <html data-theme="koralle"> (standard | koralle | mint | advent)
+   Theme wechseln: <html data-theme="koralle"> (standard | koralle | mint | advent | advent-schnee | advent-kerze)
    ===================================================================== */
 
 :root{
@@ -77,6 +77,26 @@
   --pf-btn2:#f6cf4f;   --pf-btn2-ink:#4a3608;    --pf-btn2-edge:#d8a92a;
   --pf-accent:#ff5a5f; --pf-eyebrow:#f6cf4f;
   --pf-title-a:#ff6b6b; --pf-title-b:#f6cf4f;
+}
+
+/* THEME: ADVENT (SCHNEE) — hell: Schneehimmel, Weihnachtsrot, Tannengrün, Kerzengelb. */
+[data-theme="advent-schnee"]{
+  --pf-bg:#eef8fc;
+  --pf-board:#6fae8a;  --pf-board-edge:#4b8a68;  --pf-label:#ffffff;
+  --pf-btn1:#7cbf55;   --pf-btn1-ink:#ffffff;    --pf-btn1-edge:#5c9d3a;
+  --pf-btn2:#f6cf4f;   --pf-btn2-ink:#4a3608;    --pf-btn2-edge:#d8a92a;
+  --pf-accent:#e8383d; --pf-eyebrow:#1f8a4c;
+  --pf-title-a:#e8383d; --pf-title-b:#1f8a4c;
+}
+
+/* THEME: ADVENT (KERZENSCHEIN) — hell und warm: Creme, Kerzengold, dunkles Weihnachtsrot, Tannengrün. */
+[data-theme="advent-kerze"]{
+  --pf-bg:#fbecd6;     --pf-card:#fffaf2;        --pf-muted:#8a6f52;
+  --pf-board:#2f6b3a;  --pf-board-edge:#1f4e29;  --pf-label:#ffffff;
+  --pf-btn1:#7cbf55;   --pf-btn1-ink:#ffffff;    --pf-btn1-edge:#5c9d3a;
+  --pf-btn2:#e9b949;   --pf-btn2-ink:#4a3208;    --pf-btn2-edge:#c9962a;
+  --pf-accent:#c8312f; --pf-eyebrow:#b07a12;
+  --pf-title-a:#c8312f; --pf-title-b:#2f6b3a;
 }
 
 /* THEME: ORIGINAL — Platzhalter.
