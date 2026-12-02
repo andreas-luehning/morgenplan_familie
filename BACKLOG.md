@@ -157,6 +157,7 @@ Neueste Version oben. Die Version steht in `sw.js` und unten in der App.
 
 | Version | Branch | Änderung |
 |---|---|---|
+| v22 | `feature/9-advent` | Neues Thema „Advent (dunkel)“: Winternacht mit Sternen und Lichterkette, Titel in Rot und Gold, 🎄 im Titel, ⭐/🎄 an den Kinderkarten. Kinderfarben und Elfenbein-Kacheln bleiben hell. Wählbar ganz unten unter „🎨 Aussehen“ (Normal oder Advent), gespeichert als `state.theme`. Beim Drucken immer hell. |
 | v21 | `feature/8-ferien` | Backlog 8 (teilweise): Neue Knopf-Variante `pf-btn--outline` im Styleguide (weiß mit orangem Rand) für „Zusätzlicher Punkt“, „Häkchen löschen“, „Löschen“, „Abbrechen“ und „Zurück zu heute“. Lange-Drücken-Balken darauf in Orange. Bei „Besondere Tage“ bricht der Name auf dem Handy nicht mehr mitten im Wort um. |
 | v20 | `feature/8-ferien` | Kopf auf dem Handy dezenter: schlanke Pillen für Abfahrt, Weg und Ferien, kürzere Beschriftungen, Ferien-Ende als „bis 20.10.“ zum Antippen. Fehler behoben: Der Wochenstreifen blättert jetzt wochenweise mit, wenn man mit › über die 7 Tage hinaus geht. |
 | v19 | `feature/8-ferien` | Backlog 12: Knopf „🏖️ Ferien“ im Kopf (lange drücken), optional mit Enddatum. Ferientage sind wie Wochenende, regelmäßige Morgen-Punkte wie der Sportbeutel entfallen, „Heute noch“ bleibt. |

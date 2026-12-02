@@ -19,7 +19,7 @@
    PLAYFUL UI — Design-Tokens & Komponenten
    Herkunft: Genius Square Trainer. Farben aus der „Playful"-Buchpalette.
    Verwendung: <link rel="stylesheet" href="playful-ui.css">
-   Theme wechseln: <html data-theme="koralle"> (standard | koralle | mint)
+   Theme wechseln: <html data-theme="koralle"> (standard | koralle | mint | advent)
    ===================================================================== */
 
 :root{
@@ -79,6 +79,21 @@
   --pf-btn2:#fcf3b9;   --pf-btn2-ink:#5a5a1c;    --pf-btn2-edge:#ddd28f;
   --pf-accent:#7aa63f; --pf-eyebrow:#7aa63f;
   --pf-title-a:#6f9e2c; --pf-title-b:#c9a227;
+}
+
+/* THEME: ADVENT (dunkel) — Winternacht: Nachtblau, Kerzengold, Weihnachtsrot.
+   --pf-ink ist hell (Text auf dunklem Grund). Helle Flächen wie die Kinderkarten mit den
+   Elfenbein-Kacheln setzen --pf-ink dort wieder auf Dunkelbraun. „Erledigt" bleibt frisches Grün. */
+[data-theme="advent"]{
+  color-scheme:dark;
+  --pf-ink:#f6f1e4;
+  --pf-card:#1b2a4d;   --pf-muted:#b7c2dd;       --pf-hair:rgba(255,255,255,.18);
+  --pf-bg:#0f1b36;
+  --pf-board:#2f7d57;  --pf-board-edge:#1f5c3f;  --pf-label:#ffffff;
+  --pf-btn1:#7cbf55;   --pf-btn1-ink:#ffffff;    --pf-btn1-edge:#5c9d3a;
+  --pf-btn2:#f6cf4f;   --pf-btn2-ink:#4a3608;    --pf-btn2-edge:#d8a92a;
+  --pf-accent:#ff5a5f; --pf-eyebrow:#f6cf4f;
+  --pf-title-a:#ff6b6b; --pf-title-b:#f6cf4f;
 }
 
 /* THEME: ORIGINAL — Platzhalter.
@@ -228,8 +243,8 @@
       --kid-lila:#b491e8; --kid-lila-edge:#8f6bc6;
       --kid-lila-deep:#5e2f96; --kid-lila-deep-edge:#40196d;
     }
-    .card.a{--kid:var(--pf-board);--kid-edge:var(--pf-board-edge);--kid-ink:var(--pf-ink);
-      --tag:var(--pf-accent);--tag-edge:var(--kid-red-edge);--tag-ink:#fff}
+    .card.a{--kid:#69c3ef;--kid-edge:#3f94c6;--kid-ink:var(--pf-ink);
+      --tag:#eb5b44;--tag-edge:var(--kid-red-edge);--tag-ink:#fff}
     .card.b{--kid:var(--kid-lila);--kid-edge:var(--kid-lila-edge);--kid-ink:var(--pf-ink);
       --tag:var(--kid-lila-deep);--tag-edge:var(--kid-lila-deep-edge);--tag-ink:#fff}
     *{box-sizing:border-box}
@@ -347,7 +362,23 @@
     .task-text{font-size:1.12rem;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
     .ready{padding:13px 14px;margin-top:22px;border-radius:var(--pf-radius-sm);background:rgba(255,255,255,.7);color:var(--pf-ink);font-weight:700;line-height:1.5;overflow-wrap:anywhere}
     .ready.yes{background:var(--pf-btn1);color:var(--pf-btn1-ink);font-weight:800;box-shadow:0 4px 0 var(--pf-btn1-edge)}
+    [data-theme="advent"] body.pf-app{color:var(--pf-ink);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='white'%3E%3Ccircle cx='20' cy='30' r='2'/%3E%3Ccircle cx='90' cy='14' r='1.2'/%3E%3Ccircle cx='170' cy='50' r='2.4'/%3E%3Ccircle cx='215' cy='120' r='1.4'/%3E%3Ccircle cx='60' cy='110' r='1.6'/%3E%3Ccircle cx='130' cy='150' r='2.2'/%3E%3Ccircle cx='30' cy='190' r='1.4'/%3E%3Ccircle cx='185' cy='205' r='1.2'/%3E%3Ccircle cx='105' cy='225' r='1.8'/%3E%3C/g%3E%3Cg fill='%23f6cf4f'%3E%3Cpath d='M150 95 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z'/%3E%3Cpath d='M48 150 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5z'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(120% 55% at 50% -10%,#2a3f75 0%,#14234a 45%,#0b1530 100%);background-color:#0b1530;position:relative}
+    [data-theme="advent"] body::before{content:"";position:absolute;top:0;left:0;right:0;height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='46' viewBox='0 0 200 46'%3E%3Cpath d='M0 4 Q25 30 50 4 Q75 30 100 4 Q125 30 150 4 Q175 30 200 4' fill='none' stroke='%235fae7a' stroke-width='2.5'/%3E%3Crect x='22.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='25' cy='25' rx='5.5' ry='7.5' fill='%23e8383d'/%3E%3Cellipse cx='23.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3Crect x='72.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='75' cy='25' rx='5.5' ry='7.5' fill='%23f6cf4f'/%3E%3Cellipse cx='73.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3Crect x='122.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='125' cy='25' rx='5.5' ry='7.5' fill='%233fae5a'/%3E%3Cellipse cx='123.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3Crect x='172.5' y='14' width='5' height='5' rx='1' fill='%235b4a2e'/%3E%3Cellipse cx='175' cy='25' rx='5.5' ry='7.5' fill='%234fa6d6'/%3E%3Cellipse cx='173.2' cy='22.5' rx='1.4' ry='2.4' fill='white' opacity='.55'/%3E%3C/svg%3E") repeat-x top left;pointer-events:none;filter:drop-shadow(0 0 4px rgba(255,220,120,.75))}
+    [data-theme="advent"] main{padding-top:58px}
+    [data-theme="advent"] .card,[data-theme="advent"] .preview-bar{--pf-ink:#33291b;color-scheme:light}
+    [data-theme="advent"] .head,[data-theme="advent"] .tip,[data-theme="advent"] .plan{border:1px solid rgba(246,207,79,.25)}
+    [data-theme="advent"] .head{border-top:6px solid var(--pf-accent)}
+    [data-theme="advent"] .plan code{background:rgba(255,255,255,.12)}
+    [data-theme="advent"] .tip{border-left:7px solid var(--pf-btn2)}
+    [data-theme="advent"] input:focus-visible,[data-theme="advent"] select:focus-visible,[data-theme="advent"] button:focus-visible,[data-theme="advent"] summary:focus-visible{outline-color:var(--pf-btn2)}
+    [data-theme="advent"] .task.done{background:linear-gradient(160deg,#e3f3d6,#cde9b8)}
+    [data-theme="advent"] .card{position:relative;box-shadow:0 8px 0 var(--kid-edge),0 0 28px rgba(246,207,79,.18),inset 0 2px 2px rgba(255,255,255,.4)}
+    [data-theme="advent"] .card::after{content:"⭐";position:absolute;top:-16px;right:-8px;font-size:1.9rem;transform:rotate(12deg);filter:drop-shadow(0 0 6px rgba(246,207,79,.8))}
+    [data-theme="advent"] .card.b::after{content:"🎄";right:-8px;transform:rotate(8deg);filter:drop-shadow(0 0 6px rgba(120,220,140,.6))}
+    [data-theme="advent"] .status.visible{background:linear-gradient(90deg,#d9363c,#2f9e57)}
+    @media print{[data-theme="advent"] body::before,[data-theme="advent"] .card::after{display:none}[data-theme="advent"] body.pf-app{background:#fff;--pf-ink:#33291b;--pf-card:#fff;color:#000}}
     .tip{margin-top:32px;padding:20px 22px;border-left:7px solid var(--pf-btn2)}
+    .look .settings{max-width:420px}
     .tip h2{font-size:1.2rem;margin:0 0 8px}.tip p{margin:0;line-height:1.6}
     .footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
     .privacy{font-size:.85rem;line-height:1.6;max-width:60ch;color:var(--pf-muted)}
@@ -476,6 +507,12 @@
     </div>
     <p class="hint">Zeigt die Checklisten so, wie sie an diesem Tag aussehen. Häkchen in der Vorschau werden nicht gespeichert.</p>
   </details>
+  <details class="plan look pf-card" id="lookCard">
+    <summary>🎨 Aussehen</summary>
+    <div class="settings">
+      <div class="field"><label for="theme">Thema</label><select id="theme"><option value="standard">Normal</option><option value="advent">Advent (dunkel)</option></select></div>
+    </div>
+  </details>
   <p class="version" id="version"></p>
 </main>
 <nav class="pager" id="pages" aria-label="Seite wählen">
@@ -570,13 +607,14 @@ const pruneRules=rules=>rules.filter(r=>!r.date||r.date>=localDate());
 // Vorlagen für häufige Zusatzpunkte.
 const TEMPLATES=[['🏊','Schwimmsachen'],['🖍️','Bastelsachen'],['🎁','Geschenk'],['☂️','Regensachen']];
 function localDate(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
-const defaults=()=>({date:localDate(),names:['',''],departure:'07:45',weekendTime:'10:00',holiday:null,transport:'🚶 zu Fuß',alarmFor:'',rules:defaultRules(),seeded:['heute'],checked:[Array(steps.length).fill(false),Array(steps.length).fill(false)],extraChecked:[{},{}]});
+const defaults=()=>({date:localDate(),names:['',''],departure:'07:45',weekendTime:'10:00',holiday:null,transport:'🚶 zu Fuß',theme:'standard',alarmFor:'',rules:defaultRules(),seeded:['heute'],checked:[Array(steps.length).fill(false),Array(steps.length).fill(false)],extraChecked:[{},{}]});
 function load(){let saved;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}const fresh=defaults();if(!saved||typeof saved!=='object')return fresh;
   if(Array.isArray(saved.names))fresh.names=saved.names.slice(0,2).map(x=>typeof x==='string'?x:'');
   if(typeof saved.departure==='string'&&/^\d{2}:\d{2}$/.test(saved.departure))fresh.departure=saved.departure;
   if(typeof saved.weekendTime==='string'&&/^\d{2}:\d{2}$/.test(saved.weekendTime))fresh.weekendTime=saved.weekendTime;
   if(typeof saved.alarmFor==='string')fresh.alarmFor=saved.alarmFor;
   const h=saved.holiday;if(h&&typeof h==='object'&&DATE_RE.test(h.from)&&(h.until===''||DATE_RE.test(h.until)))fresh.holiday=pruneHoliday({from:h.from,until:h.until});
+  if(['standard','advent'].includes(saved.theme))fresh.theme=saved.theme;
   if([...$('transport').options].some(o=>o.value===saved.transport))fresh.transport=saved.transport;
   if(Array.isArray(saved.rules))fresh.rules=pruneRules(saved.rules.filter(validRule));
   // Geräte mit gespeicherten Regeln bekommen die Vorgaben für „Heute noch“ einmalig dazu.
@@ -630,7 +668,10 @@ function renderRules(){
     li.append(what,when,del);return li;
   }));
 }
-function render(){
+function activeTheme(){return state.theme==='advent'?'advent':'standard';}
+function applyTheme(){const t=activeTheme();document.documentElement.setAttribute('data-theme',t);const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',t==='advent'?'#0b1530':'#fbf4e4');
+  const icon=$('title').firstChild;if(page==='morgen'&&icon&&icon.nodeType===3)icon.textContent=t==='advent'?'🎄 ':'🌞 ';}
+function render(){applyTheme();
   for(let i=0;i<2;i++){
     const name=kidName(i),items=itemsFor(i);
     $('heading'+i).textContent=(i===0?'🐇 ':'🐻 ')+name;
@@ -729,6 +770,7 @@ $('holidayUntil').addEventListener('change',e=>{if(!state.holiday)return;const v
   if(v&&(!DATE_RE.test(v)||v<localDate())){e.target.value=state.holiday.until;holidayInfo('⚠️ Bitte ein Datum ab heute wählen.');return;}
   state.holiday.until=v;save();render();
   holidayInfo(v?'🏖️ Ferien bis '+shortDate(parseDay(v))+', danach gehen sie von selbst aus.':'🏖️ Ferien ohne Enddatum. Zum Ausschalten lange drücken.');});
+$('theme').value=state.theme;$('theme').addEventListener('change',e=>{state.theme=e.target.value;save();render();});
 $('transport').value=state.transport;$('transport').addEventListener('change',e=>{state.transport=e.target.value;save();});
 $('reset').addEventListener('click',()=>{if(confirm('Alle Häkchen für heute löschen? Die Namen und der Plan bleiben erhalten.')){clearChecks();save();render();}});
 $('print').addEventListener('click',()=>window.print());
