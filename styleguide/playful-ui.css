@@ -2,7 +2,7 @@
    PLAYFUL UI — Design-Tokens & Komponenten
    Herkunft: Genius Square Trainer. Farben aus der „Playful"-Buchpalette.
    Verwendung: <link rel="stylesheet" href="playful-ui.css">
-   Theme wechseln: <html data-theme="koralle"> (standard | koralle | mint | advent | advent-schnee | advent-kerze)
+   Theme wechseln: <html data-theme="koralle"> (standard | koralle | mint | advent | advent-schnee | advent-kerze | winter)
    ===================================================================== */
 
 :root{
@@ -97,6 +97,16 @@
   --pf-btn2:#e9b949;   --pf-btn2-ink:#4a3208;    --pf-btn2-edge:#c9962a;
   --pf-accent:#c8312f; --pf-eyebrow:#b07a12;
   --pf-title-a:#c8312f; --pf-title-b:#2f6b3a;
+}
+
+/* THEME: WINTER — nach Weihnachten: Blaugrau, Mitternachtsblau, Eisblau, silberne Schneeflocken. Ohne Weihnachtssymbole. */
+[data-theme="winter"]{
+  --pf-bg:#e9eef3;     --pf-card:#ffffff;        --pf-muted:#6c7a8a;
+  --pf-board:#5b8db8;  --pf-board-edge:#3f6f99;  --pf-label:#ffffff;
+  --pf-btn1:#7cbf55;   --pf-btn1-ink:#ffffff;    --pf-btn1-edge:#5c9d3a;
+  --pf-btn2:#b9c9d8;   --pf-btn2-ink:#1f3a5f;    --pf-btn2-edge:#8fa3b8;
+  --pf-accent:#1f3a5f; --pf-eyebrow:#4f86b5;
+  --pf-title-a:#1f3a5f; --pf-title-b:#4f86b5;
 }
 
 /* THEME: ORIGINAL — Platzhalter.

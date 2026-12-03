@@ -157,6 +157,7 @@ Neueste Version oben. Die Version steht in `sw.js` und unten in der App.
 
 | Version | Branch | Änderung |
 |---|---|---|
+| v24 | `feature/11-winter-emojis` | Jedes Kind wählt sein Bild an der Karte selbst (unter „👧 Namen der Kinder“: 16 Bilder zur Auswahl oder ein eigenes Emoji), gespeichert als `state.pics`. Die festen ⭐/🎄 an den Kinderkarten im Advent sind entfernt. Neues Thema „Winter (nach Weihnachten)“: Blaugrau mit Schneeflocken, ❄️ im Titel, ohne Lichterkette und Weihnachtssymbole. |
 | v23 | `feature/10-advent-themen` | Zwei helle Advent-Themen zusätzlich: „Advent (Schnee, hell)“ mit Schneehimmel und „Advent (Kerzenschein, hell)“ in warmem Creme mit Gold. Lichterkette, 🎄 und ⭐ gelten für alle Advent-Themen (`data-season="advent"`). Auswahl unter „🎨 Aussehen“. |
 | v22 | `feature/9-advent` | Neues Thema „Advent (dunkel)“: Winternacht mit Sternen und Lichterkette, Titel in Rot und Gold, 🎄 im Titel, ⭐/🎄 an den Kinderkarten. Kinderfarben und Elfenbein-Kacheln bleiben hell. Wählbar ganz unten unter „🎨 Aussehen“ (Normal oder Advent), gespeichert als `state.theme`. Beim Drucken immer hell. |
 | v21 | `feature/8-ferien` | Backlog 8 (teilweise): Neue Knopf-Variante `pf-btn--outline` im Styleguide (weiß mit orangem Rand) für „Zusätzlicher Punkt“, „Häkchen löschen“, „Löschen“, „Abbrechen“ und „Zurück zu heute“. Lange-Drücken-Balken darauf in Orange. Bei „Besondere Tage“ bricht der Name auf dem Handy nicht mehr mitten im Wort um. |
