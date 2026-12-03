@@ -15,6 +15,8 @@ Familien-Checkliste als PWA. Überblick für Nutzer: `README.md`. Stand, Priorit
 - Jede Änderung oben im Änderungsprotokoll in `BACKLOG.md` eintragen (Version, Branch, Änderung). Erledigte Punkte mit ✅ markieren.
 - Pro Feature ein eigener Branch `feature/<n>-<name>`, aufbauend auf dem vorherigen, und gleich pushen. Der Nutzer deployt ihn zum Testen über GitHub Pages. Den PR nach `main` erstellt er später selbst.
 - UI-Texte auf Deutsch, kindgerecht. Kein Wettbewerb zwischen den Kindern.
+- **Qualität statt Vielfalt:** Lieber wenige, sorgfältig gemachte Themen und Optionen als viele. Neue Varianten erst zum Ausprobieren, danach aussortieren (offene Aufräum-Punkte in `BACKLOG.md`).
+- Keine fest vorgegebenen Deko-Emojis an den Kinderkarten (z. B. schräge Sticker in der Ecke). Das Bild vor dem Namen wählt jedes Kind selbst (`state.pics`).
 
 ## Prüfen
 
