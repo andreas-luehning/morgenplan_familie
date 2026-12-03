@@ -142,6 +142,8 @@
 
 ## Notiert, ohne Priorität
 
+- **Themen aufräumen:** Das Thema „Advent dunkel: Nachtblau“ (`advent`) gefällt nicht und soll später raus. Die übrigen Advent-Themen bleiben. Beim Entfernen gespeicherte Wahl `advent` auf ein anderes Thema umstellen (z. B. Kaminabend).
+- **Weitere Jahreszeiten:** Frühling und Ostern als eigene Themen, später.
 - **Countdown bis zur Abfahrt:** Groß „noch 12 Min“ anzeigen, mit Farbwechsel grün → gelb → rot. Passt zu Punkt 1.
 - **Zwischenzeiten:** z. B. „Anziehen bis 7:20“, „Frühstück bis 7:35“, mit leiser Erinnerung, wenn etwas noch offen ist.
 - **Belohnung:** Animation oder Stern, wenn ein Kind vor der Abfahrt fertig ist, dazu eine Wochenübersicht.
