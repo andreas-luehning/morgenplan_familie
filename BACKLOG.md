@@ -157,6 +157,7 @@ Neueste Version oben. Die Version steht in `sw.js` und unten in der App.
 
 | Version | Branch | Änderung |
 |---|---|---|
+| v25 | `feature/12-cozy-themen` | Acht weitere Advent-Themen zum Ausprobieren: hell Tannengrün & Messing, Bordeaux & Gold, Skandinavisch, Winterwald, Lebkuchen; dunkel Kaminabend, Tannenwald bei Nacht, Bordeaux-Samt. Auswahl unter „🎨 Aussehen“ gruppiert (Advent hell / Advent dunkel / Winter). Dunkle Themen teilen sich die Regeln über `data-dark`. Welche bleiben, wird nach dem Testen entschieden. |
 | v24 | `feature/11-winter-emojis` | Jedes Kind wählt sein Bild an der Karte selbst (unter „👧 Namen der Kinder“: 16 Bilder zur Auswahl oder ein eigenes Emoji), gespeichert als `state.pics`. Die festen ⭐/🎄 an den Kinderkarten im Advent sind entfernt. Neues Thema „Winter (nach Weihnachten)“: Blaugrau mit Schneeflocken, ❄️ im Titel, ohne Lichterkette und Weihnachtssymbole. |
 | v23 | `feature/10-advent-themen` | Zwei helle Advent-Themen zusätzlich: „Advent (Schnee, hell)“ mit Schneehimmel und „Advent (Kerzenschein, hell)“ in warmem Creme mit Gold. Lichterkette, 🎄 und ⭐ gelten für alle Advent-Themen (`data-season="advent"`). Auswahl unter „🎨 Aussehen“. |
 | v22 | `feature/9-advent` | Neues Thema „Advent (dunkel)“: Winternacht mit Sternen und Lichterkette, Titel in Rot und Gold, 🎄 im Titel, ⭐/🎄 an den Kinderkarten. Kinderfarben und Elfenbein-Kacheln bleiben hell. Wählbar ganz unten unter „🎨 Aussehen“ (Normal oder Advent), gespeichert als `state.theme`. Beim Drucken immer hell. |
