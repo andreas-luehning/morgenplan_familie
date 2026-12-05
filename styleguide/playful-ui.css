@@ -2,7 +2,7 @@
    PLAYFUL UI — Design-Tokens & Komponenten
    Herkunft: Genius Square Trainer. Farben aus der „Playful"-Buchpalette.
    Verwendung: <link rel="stylesheet" href="playful-ui.css">
-   Theme wechseln: <html data-theme="koralle"> (standard | koralle | mint | advent | advent-schnee | advent-kerze | winter | advent-tanne | advent-bordeaux | advent-skandi | advent-winterwald | advent-lebkuchen | advent-kamin | advent-waldnacht | advent-samt)
+   Theme wechseln: <html data-theme="koralle"> (standard | koralle | mint | winter | advent-kerze | advent-tanne | advent-bordeaux | advent-kamin | advent-waldnacht | advent-samt)
    ===================================================================== */
 
 :root{
@@ -64,31 +64,6 @@
   --pf-title-a:#6f9e2c; --pf-title-b:#c9a227;
 }
 
-/* THEME: ADVENT (dunkel) — Winternacht: Nachtblau, Kerzengold, Weihnachtsrot.
-   --pf-ink ist hell (Text auf dunklem Grund). Helle Flächen wie die Kinderkarten mit den
-   Elfenbein-Kacheln setzen --pf-ink dort wieder auf Dunkelbraun. „Erledigt" bleibt frisches Grün. */
-[data-theme="advent"]{
-  color-scheme:dark;
-  --pf-ink:#f6f1e4;
-  --pf-card:#1b2a4d;   --pf-muted:#b7c2dd;       --pf-hair:rgba(255,255,255,.18);
-  --pf-bg:#0f1b36;
-  --pf-board:#2f7d57;  --pf-board-edge:#1f5c3f;  --pf-label:#ffffff;
-  --pf-btn1:#7cbf55;   --pf-btn1-ink:#ffffff;    --pf-btn1-edge:#5c9d3a;
-  --pf-btn2:#f6cf4f;   --pf-btn2-ink:#4a3608;    --pf-btn2-edge:#d8a92a;
-  --pf-accent:#ff5a5f; --pf-eyebrow:#f6cf4f;
-  --pf-title-a:#ff6b6b; --pf-title-b:#f6cf4f;
-}
-
-/* THEME: ADVENT (SCHNEE) — hell: Schneehimmel, Weihnachtsrot, Tannengrün, Kerzengelb. */
-[data-theme="advent-schnee"]{
-  --pf-bg:#eef8fc;
-  --pf-board:#6fae8a;  --pf-board-edge:#4b8a68;  --pf-label:#ffffff;
-  --pf-btn1:#7cbf55;   --pf-btn1-ink:#ffffff;    --pf-btn1-edge:#5c9d3a;
-  --pf-btn2:#f6cf4f;   --pf-btn2-ink:#4a3608;    --pf-btn2-edge:#d8a92a;
-  --pf-accent:#e8383d; --pf-eyebrow:#1f8a4c;
-  --pf-title-a:#e8383d; --pf-title-b:#1f8a4c;
-}
-
 /* THEME: ADVENT (KERZENSCHEIN) — hell und warm: Creme, Kerzengold, dunkles Weihnachtsrot, Tannengrün. */
 [data-theme="advent-kerze"]{
   --pf-bg:#fbecd6;     --pf-card:#fffaf2;        --pf-muted:#8a6f52;
@@ -114,15 +89,6 @@
 
 /* THEME: ADVENT (BORDEAUX & GOLD) — hell, festlich. */
 [data-theme="advent-bordeaux"]{--pf-board:#2f7d57;--pf-board-edge:#1f5c3f;--pf-label:#ffffff;--pf-bg:#f8f1e7;--pf-card:#fffaf3;--pf-muted:#8a6f60;--pf-btn1:#7cbf55;--pf-btn1-ink:#fff;--pf-btn1-edge:#5c9d3a;--pf-btn2:#d4ac52;--pf-btn2-ink:#3a2a0c;--pf-btn2-edge:#b08a36;--pf-accent:#7d1f2c;--pf-eyebrow:#b08a36;--pf-title-a:#7d1f2c;--pf-title-b:#c49a3a;}
-
-/* THEME: ADVENT (SKANDINAVISCH) — Leinen, Schwedenrot, Holz. */
-[data-theme="advent-skandi"]{--pf-board:#2f7d57;--pf-board-edge:#1f5c3f;--pf-label:#ffffff;--pf-bg:#f3ede3;--pf-card:#fbf8f2;--pf-muted:#8b7a66;--pf-btn1:#7cbf55;--pf-btn1-ink:#fff;--pf-btn1-edge:#5c9d3a;--pf-btn2:#c49a6c;--pf-btn2-ink:#3a2814;--pf-btn2-edge:#a0764a;--pf-accent:#b03a2e;--pf-eyebrow:#a0764a;--pf-title-a:#b03a2e;--pf-title-b:#a0764a;}
-
-/* THEME: ADVENT (WINTERWALD) — Blaugrau, Mitternachtsblau, Silber. */
-[data-theme="advent-winterwald"]{--pf-board:#2f7d57;--pf-board-edge:#1f5c3f;--pf-label:#ffffff;--pf-bg:#e9eef3;--pf-card:#ffffff;--pf-muted:#6c7a8a;--pf-btn1:#7cbf55;--pf-btn1-ink:#fff;--pf-btn1-edge:#5c9d3a;--pf-btn2:#b9c4cf;--pf-btn2-ink:#1f3a5f;--pf-btn2-edge:#8f9cab;--pf-accent:#1f3a5f;--pf-eyebrow:#c0392b;--pf-title-a:#1f3a5f;--pf-title-b:#c0392b;}
-
-/* THEME: ADVENT (LEBKUCHEN) — Zimt-Creme, Lebkuchenbraun, Kirschrot. */
-[data-theme="advent-lebkuchen"]{--pf-board:#2f7d57;--pf-board-edge:#1f5c3f;--pf-label:#ffffff;--pf-bg:#f6e8d6;--pf-card:#fffaf3;--pf-muted:#8a6a4c;--pf-btn1:#7cbf55;--pf-btn1-ink:#fff;--pf-btn1-edge:#5c9d3a;--pf-btn2:#c08a55;--pf-btn2-ink:#fff;--pf-btn2-edge:#8a5a33;--pf-accent:#c8312f;--pf-eyebrow:#8a5a33;--pf-title-a:#8a5a33;--pf-title-b:#c8312f;}
 
 /* THEME: ADVENT (KAMINABEND) — warm dunkel: Holzbraun, Kerzenlicht. */
 [data-theme="advent-kamin"]{color-scheme:dark;--pf-board:#2f7d57;--pf-board-edge:#1f5c3f;--pf-label:#ffffff;--pf-btn1:#7cbf55;--pf-btn1-ink:#ffffff;--pf-btn1-edge:#5c9d3a;--pf-bg:#2a1f18;--pf-card:#3a2b21;--pf-ink:#f6ead8;--pf-muted:#c9b39a;--pf-hair:rgba(255,230,200,.16);--pf-btn2:#e0a94a;--pf-btn2-ink:#2a1a06;--pf-btn2-edge:#b5832f;--pf-accent:#d9573f;--pf-eyebrow:#e9b95a;--pf-title-a:#f08a5d;--pf-title-b:#f2c46d;}
